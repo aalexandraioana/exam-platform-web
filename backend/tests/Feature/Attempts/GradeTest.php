@@ -142,6 +142,8 @@ it('applies the matching rules to short answers (D-017)', function (array $key, 
     'the expected fraction form' => [['kind' => 'fraction', 'value' => '3/4'], '3/4', 5.0],
     'an equal fraction in another form' => [['kind' => 'fraction', 'value' => '3/4'], '6/8', 0.0],
     'text without diacritics or case' => [['kind' => 'text', 'accepted' => ['se înjumătățesc']], ' SE  INJUMATATESC ', 5.0],
+    'powers where the key allows them' => [['kind' => 'number', 'value' => '72', 'powers' => true], '2³·3²', 5.0],
+    'powers where the key does not' => [['kind' => 'number', 'value' => '72'], '2^3·3^2', 0.0],
 ]);
 
 it('scores true/false, gives 0 to unanswered and cleared items, and records them', function () {

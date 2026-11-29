@@ -54,13 +54,13 @@
 ### [Question bank](decisions/question-bank.md)
 - D-006 · Exact-match numeric tolerance with concrete parameter persistence
 - D-013 · Sandboxed PHP mathematical expression library for formula evaluation
-- D-017 · Answer matching rules for numbers and text
 - D-027 · Private question pools with a shared library
 - D-029 · Database as question source, BANK.md as validation and pilot log
 - D-040 · Library entries are frozen copies
 - D-041 · One bank per Examiner, organised in pools
 - D-058 · Examiner-defined competences; one topic per question
 - D-059 · Draft and Ready question status
+- D-064 · Answer matching rules for numbers and text, with powers where a question allows them
 
 ### [Ui and language](decisions/ui-and-language.md)
 - D-022 · Bilingual Romanian and English UI

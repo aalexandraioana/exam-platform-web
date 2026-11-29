@@ -136,7 +136,7 @@ describe('ExamRoomPage (DS-004, P7b)', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('/candidate/attempts/12?item=3')
   })
 
-  it('offers the full keyboard and the powers hint only where the answer may be a product of powers (D-017 exception)', async () => {
+  it('offers the full keyboard and the powers hint only where the answer may be a product of powers (D-064)', async () => {
     const powers = attempt()
     powers.items[1] = { ...powers.items[1], accepts_powers: true }
     api(json(200, { attempt: powers }))

@@ -125,6 +125,11 @@ final class Readiness
 
     private static function shortAnswerProblem(array $key, bool $hasValues): ?string
     {
+        // `powers` (D-064) is true or false, and only on a number answer.
+        if (array_key_exists('powers', $key) && (! is_bool($key['powers']) || ($key['kind'] ?? null) !== 'number')) {
+            return 'invalid_answer_key';
+        }
+
         return match ($key['kind'] ?? null) {
             'text' => self::acceptedProblem($key['accepted'] ?? null),
             // With values, the expected number comes from parameters.answer (D-057).

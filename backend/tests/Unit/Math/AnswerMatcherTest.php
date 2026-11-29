@@ -58,7 +58,7 @@ it('matches true/false and choice questions all or nothing', function () {
         ->and(AnswerMatcher::matches(QuestionType::MultipleChoice, ['options' => ['12', '14', '21'], 'correct' => [1, 3]], 'x'))->toBeFalse();
 });
 
-// The D-017 exception: a number key with `powers: true` also takes a product of powers, by value.
+// D-064: a number key with `powers: true` also takes a product of powers, by value.
 it('accepts a product of powers when the key allows it', function (string $given, bool $ok) {
     expect(AnswerMatcher::matches(QuestionType::ShortAnswer, ['kind' => 'number', 'powers' => true], $given, 72))->toBe($ok);
 })->with([

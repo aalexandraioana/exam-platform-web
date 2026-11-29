@@ -152,7 +152,7 @@ function ShortAnswer({ value, onChange, hasValues, sampleAnswer }: { value: Answ
           help={t(kind === 'fraction' ? 'bank.fractionHelp' : 'bank.numberHelp')}
         />
       )}
-      <TryAnswer answerKey={hasValues ? { kind: 'number' } : value} expected={hasValues ? sampleAnswer : null} />
+      <TryAnswer answerKey={hasValues ? { kind: 'number', powers: value.powers } : value} expected={hasValues ? sampleAnswer : null} />
     </div>
   )
 }

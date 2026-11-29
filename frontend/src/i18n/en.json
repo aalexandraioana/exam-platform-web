@@ -657,6 +657,7 @@
     "false": "False",
     "shortLabel": "Your answer",
     "shortHint": "You can write decimals with a comma or a point (2,5 or 2.5).",
+    "powersHint": "You can also write the answer as a product of powers, e.g. 2^3·3^2.",
     "stepsLabel": "Your solution steps",
     "stepsHint": "Write every step: the data, the calculations and the answer.",
     "notSaved": "<strong>Your answer to item {{number}} wasn't saved.</strong> Check your internet; the answer stays on screen.",

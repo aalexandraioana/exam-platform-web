@@ -200,7 +200,9 @@ A question (list rows carry the first block of fields only):
 `answer_key` per type (questions.template.yaml): `dual_choice` `{correct: bool}`; `single_choice`
 `{options: [..], correct: n}` (1-based); `multiple_choice` `{options, correct: [n, ..]}`;
 `short_answer` `{kind: text, accepted: [..]}` · `{kind: number, value: "2,5"}` (no `value` with
-named values) · `{kind: fraction, value: "3/4"}`. `parameters`: D-057 (P4a).
+named values; optional `powers: true` also accepts a product of powers such as `2^3·3^2`, D-064) ·
+`{kind: fraction, value: "3/4"}`. `parameters`: D-057 (P4a); formulas may use `gcd(a, b)` and
+`lcm(a, b)` (Q-052).
 
 `problems` lists what Ready still needs (D-059), each `{code, field?, name?}`: `required` (field
 `statement`, `points`, `grade_level`, `difficulty`, `competence`, `topic`, `answer_key`),
@@ -232,7 +234,7 @@ step or a clamped total marks the answer `needs_recheck`), and the response adds
 `"regraded": {"answers", "flagged"}`. When `uses_barem` turns on, answers graded with one score are
 also marked `needs_recheck` (counted in `flagged`), keeping their points until they are graded on the
 steps; publishing waits for them (Q-086, Q-079). P8c (D-046): when a drawn Subject I question's
-correct answer changes (`correct`, `kind`, `accepted` or `value`), every Attempt of an exam whose results
+correct answer changes (`correct`, `kind`, `accepted`, `value` or `powers`), every Attempt of an exam whose results
 aren't published gets the new key in its snapshot, keeping the options it showed; submitted and graded
 Attempts are graded again on Subject I, the correction is logged and the response adds
 `"regraded": {"answers", "flagged": 0}` (answers re-graded; running Attempts only get the key). A fix
@@ -260,7 +262,7 @@ problems (`no_valid_draw` when no set of values can be drawn).
 
 ### POST /api/questions/check-answer
 "Testează un răspuns": `{ "type", "answer_key", "given", "expected"? }` (`expected`: the answer of a
-sample draw) → `200 { "accepted": true }` (D-017).
+sample draw) → `200 { "accepted": true }` (D-064).
 
 ### GET, POST /api/competences · /api/topics · /api/pools
 Lists sorted by code or name. Create: `{ "code", "description" }` or `{ "name" }` → `201`
@@ -496,7 +498,9 @@ the Candidate's accepted classes.
   "items": [{ "position": 1, "section": "subject_1", "type": "single_choice", "points": 5,
               "statement": "Trei sferturi din 48 reprezintă …", "options": ["32", "12", "64", "36"] }] } }
 ```
-`options` in the shown order (empty for true/false and short answers). Never the answer key, the
+`options` in the shown order (empty for true/false and short answers). A short answer also has
+`accepts_powers` (true when its answer may be a product of powers, D-064; the exam room then offers
+the full keyboard). Never the answer key, the
 option order, the drawn values or answer, the seed or a score (D-019). Another Candidate's Attempt
 answers `404`.
 Since P6b the Attempt also has `submitted_at`, `auto_submitted` (sealed at its deadline), and each
@@ -531,7 +535,7 @@ answers saved in time count.
 Whichever way an Attempt becomes submitted (submit, late submit or save, sealing on read or by the
 cron), Subject I is graded in the same transaction (P6c): full points or 0 per item from the
 Attempt's snapshot, shown positions mapped through the stored option order, short answers checked
-against the Attempt's drawn answer (D-005, D-006, D-017). No score or correctness appears in any
+against the Attempt's drawn answer (D-005, D-006, D-064). No score or correctness appears in any
 response before publication (D-019).
 
 ### Subject II photos (P6d, D-026, D-048)

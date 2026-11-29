@@ -208,7 +208,7 @@ it('answers 409, not 500, if two starts ever reach the database together', funct
     expect(Attempt::where('exam_id', $s['exam']->id)->pluck('id')->all())->toBe([$only->id]);
 });
 
-it('tells the exam room which short answers take powers, never the key itself (D-017 exception)', function () {
+it('tells the exam room which short answers take powers, never the key itself (D-064)', function () {
     $s = attemptSetup();
     $s['questions']['values']->update(['answer_key' => ['kind' => 'number', 'powers' => true]]);
     signInAs($s['candidate']);

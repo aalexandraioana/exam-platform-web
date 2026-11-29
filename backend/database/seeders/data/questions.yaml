@@ -758,14 +758,14 @@ questions:
     pools: [Divizibilitate – clasa a VI-a]
     statement: "Cel mai mare divizor comun al numerelor {a} și {b} este egal cu …"
     parameters:
-      variables:
-        a: { min: 1, max: 100 }
-        b: { min: 1, max: 100 }
-      condition:
-        a != b
+      values:
+        a: { random: { min: 1, max: 100 } }
+        b: { random: { min: 1, max: 100 } }
+      conditions: ["a != b"]
       answer: "gcd(a, b)"
     answer:
       kind: number
+      powers: true                         # the Candidate may answer as a product of powers
     explanation: "Se descompun cele două numere în factori primi și se iau factorii comuni la puterea cea mai mică."
 
   - code: M6-DV-045
@@ -781,14 +781,14 @@ questions:
     pools: [Divizibilitate – clasa a VI-a]
     statement: "Cel mai mic multiplu comun al numerelor {a} și {b} este egal cu …"
     parameters:
-      variables:
-        a: { min: 1, max: 100 }
-        b: { min: 1, max: 100 }
-      condition:
-        a != b
+      values:
+        a: { random: { min: 1, max: 100 } }
+        b: { random: { min: 1, max: 100 } }
+      conditions: ["a != b"]
       answer: "lcm(a, b)"
     answer:
       kind: number
+      powers: true                         # the Candidate may answer as a product of powers
     explanation: "Se descompun cele două numere în factori primi și se iau factorii comuni și necomuni la puterea cea mai mare."
 
   - code: M6-DV-046

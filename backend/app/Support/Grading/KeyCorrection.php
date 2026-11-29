@@ -22,7 +22,7 @@ use Illuminate\Support\Collection;
 final class KeyCorrection
 {
     /** The fields that decide what is correct; option texts are not among them (Q-088). */
-    private const KEY_FIELDS = ['correct', 'kind', 'accepted', 'value'];
+    private const KEY_FIELDS = ['correct', 'kind', 'accepted', 'value', 'powers'];
 
     /** Whether the correct answer itself changes, not only an option's text. */
     public static function changes(array $before, array $after): bool

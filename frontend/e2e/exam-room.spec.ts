@@ -12,8 +12,8 @@ const handwritten = (triangle: boolean) => `<svg xmlns="http://www.w3.org/2000/s
   triangle ? '<path d="M20 120 L60 30 L100 120 Z" fill="none" stroke="#5a5248" stroke-width="2"/><path d="M14 140 h60 M14 150 h80" stroke="#8a8073" stroke-width="2"/>'
     : '<path d="M14 24 h70 M14 40 h86 M14 56 h60 M14 72 h92 M14 88 h50 M14 104 h80" stroke="#5a5248" stroke-width="2"/>'}</svg>`
 
-function attempt(status = 'in_progress', minutesLeft = 28.75, auto = false) {
-  return {
+function attempt(status = 'in_progress', minutesLeft = 28.75, auto = false, powers = false) {
+  const shown = {
     id: 12, exam: { id: 4, title: 'Evaluare Unitatea 3: Rapoarte și proporții', max_attempts: 1 }, status, attempt_number: 1,
     started_at: new Date().toISOString(), expires_at: new Date(Date.now() + minutesLeft * 60_000).toISOString(), server_time: new Date().toISOString(),
     submitted_at: status === 'submitted' ? new Date().toISOString() : null, auto_submitted: auto, photos_enabled: true,
@@ -30,9 +30,12 @@ function attempt(status = 'in_progress', minutesLeft = 28.75, auto = false) {
       { position: 9, section: 'subject_2', type: 'structured_problem', points: 20, statement: 'Un dreptunghi are lungimea de 3 ori mai mare decât lățimea, iar perimetrul de 64 cm.\na) Află dimensiunile dreptunghiului. (10 puncte)\nb) Calculează aria lui. (10 puncte)', options: [], answer: null },
     ],
   }
+  // D-064: item 4 as a c.m.m.m.c. question whose answer may be a product of powers.
+  if (powers) shown.items[3] = Object.assign(s1(4, 'short_answer', 'Cel mai mic multiplu comun al numerelor 72 și 90 este egal cu …', [], saved('2^3·3^2·5')), { accepts_powers: true })
+  return shown
 }
 
-async function mockApi(page: Page, { status = 'in_progress', saveFails = false, hang = false, minutesLeft = 28.75, auto = false } = {}) {
+async function mockApi(page: Page, { status = 'in_progress', saveFails = false, hang = false, minutesLeft = 28.75, auto = false, powers = false } = {}) {
   await page.route('http://localhost:8000/api/**', (route) => {
     const request = route.request()
     const path = new URL(request.url()).pathname
@@ -47,7 +50,7 @@ async function mockApi(page: Page, { status = 'in_progress', saveFails = false, 
     }
     if (hang) return new Promise(() => {})
     if (path.endsWith('/submit')) return reply(200, { attempt: attempt('submitted', minutesLeft, false) })
-    return reply(200, { attempt: attempt(status, minutesLeft, auto) })
+    return reply(200, { attempt: attempt(status, minutesLeft, auto, powers) })
   })
 }
 
@@ -92,6 +95,13 @@ for (const theme of ['light', 'dark'] as const) {
       await page.getByRole('button', { name: /Itemul 4/ }).click()
       await expect(page.getByRole('alert')).toBeVisible()
       await page.screenshot({ path: screenshotPath(`DS-004.unsaved.${theme}${suffix}.png`), fullPage: true })
+    })
+
+    test(`DS-004 short answer with powers, ${theme} at ${width} px`, async ({ page }) => {
+      await open(page, theme, width, 4, { powers: true })
+      await expect(page.getByText('Poți scrie răspunsul și ca produs de puteri, de ex. 2^3·3^2.')).toBeVisible()
+      await expect(page.getByLabel('Răspunsul tău')).toHaveAttribute('inputmode', 'text')
+      await page.screenshot({ path: screenshotPath(`DS-004.powers.${theme}${suffix}.png`), fullPage: true })
     })
 
     test(`DS-004 loading, ${theme} at ${width} px`, async ({ page }) => {

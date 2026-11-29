@@ -60,6 +60,8 @@ export interface AttemptItem {
   /** In the order shown to this Candidate (D-045). */
   options: string[]
   answer: SavedAnswer | null
+  /** Short answers only: the answer may be a product of powers, e.g. 2^3·3^2 (D-064). */
+  accepts_powers?: boolean
   /** Subject II photos (P6d); null for other items. */
   images?: AttemptImage[] | null
 }

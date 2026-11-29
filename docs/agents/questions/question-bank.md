@@ -85,7 +85,7 @@
 - **Date:** 2026-11-24
 - **Blocks:** P4a (whitelist, D-013)
 - **Context:** The seed template says + - * / and parentheses. 6th-grade problems may also want powers (2³), the remainder of a division, or the absolute value.
-- **Answer:** + − · : and parentheses only (`*`, `×` and `/` also accepted as the same operations). No powers, remainder or absolute value. (Answered 2026-11-24.)
+- **Answer:** + − · : and parentheses (`*`, `×` and `/` also accepted as the same operations), plus `gcd(a, b)` and `lcm(a, b)` with exactly two arguments. No powers, remainder or absolute value. (Answered 2026-11-24; gcd and lcm added 2026-11-29 for M6-DV-044 and M6-DV-045.)
 
 ## Q-053 · Where does an Examiner create competences, topics and pools?
 - **Status:** answered

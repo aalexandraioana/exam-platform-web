@@ -675,6 +675,7 @@
     "false": "Fals",
     "shortLabel": "Răspunsul tău",
     "shortHint": "Poți scrie zecimalele cu virgulă sau cu punct (2,5 sau 2.5).",
+    "powersHint": "Poți scrie răspunsul și ca produs de puteri, de ex. 2^3·3^2.",
     "stepsLabel": "Pașii rezolvării",
     "stepsHint": "Scrie toți pașii: datele, calculele și răspunsul.",
     "notSaved": "<strong>Răspunsul la itemul {{number}} nu s-a salvat.</strong> Verifică internetul; răspunsul rămâne pe ecran.",

@@ -55,6 +55,10 @@ class AttemptResource extends JsonResource
                 'statement' => $item->question_snapshot['statement'],
                 'options' => $item->question_snapshot['options'],
                 'answer' => $item->answer ? self::answer($item->answer) : null,
+                // D-064: the exam room offers the full keyboard; the key itself stays here.
+                ...($item->question_snapshot['type'] === 'short_answer'
+                    ? ['accepts_powers' => ($item->expected_answer['answer_key']['powers'] ?? false) === true]
+                    : []),
                 'images' => $item->question_snapshot['type'] === 'structured_problem'
                     ? ($item->answer?->images ?? collect())->map(fn ($image) => AttemptImageController::image($image))->values()->all()
                     : null,

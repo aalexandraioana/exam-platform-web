@@ -39,8 +39,10 @@
 #   parameters    Optional. Named values that change for each Candidate (D-057):
 #                 `values` (each one fixed, random or calculated), optional
 #                 `conditions`, and the `answer` formula. Formulas use whole numbers,
-#                 the names, + − · : and parentheses (* × / also work); nothing else
-#                 (Q-052). They are evaluated on the server, never with eval (D-013).
+#                 the names, + − · : and parentheses (* × / also work), and
+#                 gcd(a, b) / lcm(a, b) (c.m.m.d.c. / c.m.m.m.c., exactly two
+#                 arguments); nothing else (Q-052). They are evaluated on the
+#                 server, never with eval (D-013).
 #                 Calculated values and the answer must come out whole; a draw that
 #                 doesn't is thrown away and drawn again (Q-049). Values can be used
 #                 in short answers (number answer, `answer` required), in Subject II
@@ -51,6 +53,8 @@
 #
 # ANSWER MATCHING (D-006, D-017)
 #   Numbers: exact match (tolerance 0); "2,5" and "2.5" are both accepted.
+#     Add `powers: true` to a number answer to also accept a product of powers,
+#     e.g. 2^3·3^2 or 2³·3² (signs · * × x), graded by its value (D-064).
 #   Fractions: only the form you write is accepted (3/4 ≠ 6/8).
 #   Text: case, extra spaces and diacritics are ignored; list every accepted form.
 #

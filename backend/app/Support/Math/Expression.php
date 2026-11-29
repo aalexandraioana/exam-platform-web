@@ -8,12 +8,15 @@ use Throwable;
 
 /**
  * A formula over a question's named values (D-057). Only whole numbers, the names, + − · : and
- * parentheses are allowed (Q-052; `*`, `×`, `/` are the same signs). The whitelist is checked here,
- * before the formula reaches the maths library (D-013), so nothing else is ever evaluated.
+ * parentheses are allowed (Q-052; `*`, `×`, `/` are the same signs), plus gcd(…, …) and lcm(…, …)
+ * with exactly two arguments. The whitelist is checked here, before the formula reaches the maths
+ * library (D-013), so nothing else is ever evaluated. gcd and lcm are never value names.
  */
 final class Expression
 {
     private const NAME = '[A-Za-z][A-Za-z0-9_]*';
+
+    private const FUNCTIONS = ['gcd', 'lcm'];
 
     /** The problem code of a formula, or null when it is valid: `invalid_formula` or `unknown_name`. */
     public static function problem(string $formula, array $names): ?string
@@ -23,7 +26,7 @@ final class Expression
             return 'invalid_formula';
         }
         foreach ($tokens as $token) {
-            if (preg_match('/^'.self::NAME.'$/', $token) && ! in_array($token, $names, true)) {
+            if (self::isName($token) && ! in_array($token, $names, true)) {
                 return 'unknown_name';
             }
         }
@@ -36,7 +39,7 @@ final class Expression
     {
         return array_values(array_unique(array_filter(
             self::tokens($formula) ?? [],
-            fn (string $token) => (bool) preg_match('/^'.self::NAME.'$/', $token),
+            fn (string $token) => self::isName($token),
         )));
     }
 
@@ -49,8 +52,15 @@ final class Expression
 
         $executor = new MathExecutor;
         $executor->setVars($values);
+        $executor->addFunction('gcd', fn ($a, $b) => self::gcd(self::whole($a), self::whole($b)));
+        $executor->addFunction('lcm', function ($a, $b) {
+            [$a, $b] = [self::whole($a), self::whole($b)];
+
+            return $a === 0 || $b === 0 ? 0 : intdiv(abs($a * $b), self::gcd($a, $b));
+        });
         try {
-            return $executor->execute(implode(' ', self::tokens($formula)), false);
+            // A function name stays glued to its bracket: "gcd(a , b)".
+            return $executor->execute(preg_replace('/\b(gcd|lcm) \(/', '$1(', implode(' ', self::tokens($formula))), false);
         } catch (DivisionByZeroException) {
             throw new MathException('division_by_zero');
         } catch (Throwable) {
@@ -58,16 +68,41 @@ final class Expression
         }
     }
 
+    private static function isName(string $token): bool
+    {
+        return preg_match('/^'.self::NAME.'$/', $token) && ! in_array($token, self::FUNCTIONS, true);
+    }
+
+    private static function whole(int|float $value): int
+    {
+        if ((float) $value !== floor((float) $value) || abs((float) $value) > PHP_INT_MAX / 2) {
+            throw new MathException('invalid_formula');
+        }
+
+        return (int) $value;
+    }
+
+    private static function gcd(int $a, int $b): int
+    {
+        [$a, $b] = [abs($a), abs($b)];
+        while ($b !== 0) {
+            [$a, $b] = [$b, $a % $b];
+        }
+
+        return $a;
+    }
+
     /**
      * Splits a formula into tokens and checks its shape (operand, operator, operand…, balanced
-     * parentheses, unary minus or plus before an operand). Null when it isn't plain arithmetic.
+     * parentheses, unary minus or plus before an operand, gcd/lcm followed by a bracket holding
+     * exactly two arguments). Null when it isn't plain arithmetic.
      *
      * @return list<string>|null
      */
     private static function tokens(string $formula): ?array
     {
         $normalised = strtr($formula, ['·' => '*', '×' => '*', ':' => '/', '−' => '-']);
-        if (! preg_match_all('/\G\s*(\d+|'.self::NAME.'|[-+*\/()])\s*/', $normalised, $matches)) {
+        if (! preg_match_all('/\G\s*(\d+|'.self::NAME.'|[-+*\/(),])\s*/', $normalised, $matches)) {
             return null;
         }
         if (implode('', $matches[0]) !== $normalised) {
@@ -76,11 +111,24 @@ final class Expression
 
         $tokens = $matches[1];
         $expectOperand = true;
-        $depth = 0;
-        foreach ($tokens as $token) {
+        // One entry per open bracket: null for a plain group, or the commas seen so far in a call.
+        $open = [];
+        $call = false;  // the next token is a call's own bracket
+        foreach ($tokens as $i => $token) {
+            if ($call) {
+                $call = false;
+
+                continue;
+            }
             if ($expectOperand) {
                 if ($token === '(') {
-                    $depth++;
+                    $open[] = null;
+                } elseif (in_array($token, self::FUNCTIONS, true)) {
+                    if (($tokens[$i + 1] ?? null) !== '(') {
+                        return null;
+                    }
+                    $open[] = 0;
+                    $call = true;
                 } elseif ($token === '-' || $token === '+') {
                     // unary sign: still expecting an operand
                 } elseif (preg_match('/^(\d+|'.self::NAME.')$/', $token)) {
@@ -88,8 +136,14 @@ final class Expression
                 } else {
                     return null;
                 }
-            } elseif ($token === ')' && $depth > 0) {
-                $depth--;
+            } elseif ($token === ')' && $open !== []) {
+                if (end($open) !== null && end($open) !== 1) {
+                    return null;    // a call needs exactly two arguments
+                }
+                array_pop($open);
+            } elseif ($token === ',' && $open !== [] && end($open) === 0) {
+                $open[array_key_last($open)] = 1;
+                $expectOperand = true;
             } elseif (in_array($token, ['+', '-', '*', '/'], true)) {
                 $expectOperand = true;
             } else {
@@ -97,6 +151,6 @@ final class Expression
             }
         }
 
-        return $expectOperand || $depth !== 0 ? null : $tokens;
+        return $expectOperand || $open !== [] ? null : $tokens;
     }
 }

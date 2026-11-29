@@ -36,4 +36,1117 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 questions:
+# ── Pool inițial: Matematică, clasa a VI-a, Divizibilitate ─────────────────────
+# 60 de întrebări, toate cu tema „Divizibilitate” și în setul „Divizibilitate – clasa a VI-a”.
+#   Subiectul I  : 44 întrebări easy, 5 p fiecare (un examen extrage 6 = 30 p)
+#   Subiectul II : 16 probleme medium, 20 p fiecare, cu 2 subpuncte (a, b) (un examen extrage 3 = 60 p)
+# Itemii aleg dintre întrebări după competență (și dificultate, secțiune).
+# Competențe: C1 multipli/divizori/prime-compuse; C2 cmmdc/cmmmc/prime între ele;
+#   C3 proprietăți ale divizibilității; C4 criterii de divizibilitate; C5 probleme cu context.
+# Validare (profesor + elev): BANK.md, după cod.
 
+  - code: M6-DV-001
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Divizorii naturali ai numărului 18 sunt …"
+    answer:
+      options: ["1, 2, 3, 6, 9, 18", "1, 2, 3, 9, 18", "2, 3, 6, 9", "1, 2, 3, 4, 6, 9, 18"]
+      correct: 1
+    explanation: "18 = 1 · 18 = 2 · 9 = 3 · 6, deci divizorii sunt 1, 2, 3, 6, 9, 18."
+
+  - code: M6-DV-002
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dintre numerele 12, 14, 15 și 20, singurul care este multiplu al lui 7 este …"
+    answer:
+      options: ["12", "14", "15", "20"]
+      correct: 2
+    explanation: "14 = 7 · 2, deci 14 este multiplu al lui 7."
+
+  - code: M6-DV-003
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 24 este multiplu al numărului 6."
+    answer:
+      correct: true
+    explanation: "24 = 6 · 4."
+
+  - code: M6-DV-004
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 5 este divizor al numărului 42."
+    answer:
+      correct: false
+    explanation: "42 nu se împarte exact la 5: 42 = 5 · 8 + 2."
+
+  - code: M6-DV-005
+    section: subject_1
+    type: short_answer
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Al {k}-lea multiplu nenul al numărului {a} este egal cu …"
+    parameters:
+      values:
+        a: { random: { min: 3, max: 9 } }
+        k: { random: { min: 5, max: 12 } }
+      answer: "a · k"
+    answer:
+      kind: number
+    explanation: "Al {k}-lea multiplu nenul al lui {a} este {k} · {a}."
+
+  - code: M6-DV-007
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul divizorilor naturali ai numărului 12 este …"
+    answer:
+      options: ["4", "5", "6", "8"]
+      correct: 3
+    explanation: "Divizorii lui 12 sunt 1, 2, 3, 4, 6 și 12, adică 6 divizori."
+
+  - code: M6-DV-008
+    section: subject_1
+    type: multiple_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Selectați toți divizorii naturali ai numărului 30."
+    answer:
+      options: ["4", "5", "6", "10", "12"]
+      correct: [2, 3, 4]
+    explanation: "30 se împarte exact la 5, 6 și 10. La 4 și la 12 nu se împarte exact."
+
+  - code: M6-DV-009
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul multiplilor nenuli ai lui 9 care sunt mai mici decât 40 este …"
+    answer:
+      options: ["3", "4", "5", "9"]
+      correct: 2
+    explanation: "Multiplii nenuli ai lui 9 mai mici decât 40 sunt 9, 18, 27 și 36, adică 4 numere."
+
+  - code: M6-DV-010
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 51 este număr prim."
+    answer:
+      correct: false
+    explanation: "51 = 3 · 17, deci are și alți divizori în afară de 1 și 51."
+
+  - code: M6-DV-011
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 2 este singurul număr prim par."
+    answer:
+      correct: true
+    explanation: "Orice număr par mai mare decât 2 este divizibil cu 2, deci are cel puțin trei divizori și nu este prim."
+
+  - code: M6-DV-012
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dintre numerele 21, 29, 33 și 39, singurul număr prim este …"
+    answer:
+      options: ["21", "29", "33", "39"]
+      correct: 2
+    explanation: "21 = 3 · 7, 33 = 3 · 11 și 39 = 3 · 13 sunt compuse, iar 29 are doar divizorii 1 și 29."
+
+  - code: M6-DV-013
+    section: subject_1
+    type: multiple_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Selectați toate numerele prime din lista următoare."
+    answer:
+      options: ["2", "15", "17", "21", "23"]
+      correct: [1, 3, 5]
+    explanation: "15 = 3 · 5 și 21 = 3 · 7 sunt compuse. Numerele 2, 17 și 23 sunt prime."
+
+  - code: M6-DV-014
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Care dintre numerele următoare este număr compus?"
+    answer:
+      options: ["11", "13", "21", "19"]
+      correct: 3
+    explanation: "21 = 3 · 7, deci are și alți divizori în afară de 1 și 21. Numerele 11, 13 și 19 sunt prime."
+
+  - code: M6-DV-015
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 1 este număr prim."
+    answer:
+      correct: false
+    explanation: "Un număr prim are exact doi divizori, 1 și el însuși. Numărul 1 are un singur divizor."
+
+  - code: M6-DV-016
+    section: subject_1
+    type: short_answer
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Cel mai mic număr prim mai mare decât 20 este egal cu …"
+    answer:
+      kind: number
+      value: "23"
+    explanation: "21 = 3 · 7 și 22 = 2 · 11 sunt compuse, iar 23 are doar divizorii 1 și 23."
+
+  - code: M6-DV-017
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul numerelor prime cuprinse între 10 și 20 este …"
+    answer:
+      options: ["3", "4", "5", "6"]
+      correct: 2
+    explanation: "Numerele prime dintre 10 și 20 sunt 11, 13, 17 și 19, adică 4 numere."
+
+  - code: M6-DV-018
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul divizibil cu 5 din lista următoare este …"
+    answer:
+      options: ["1234", "2307", "4585", "6012"]
+      correct: 3
+    explanation: "Un număr este divizibil cu 5 dacă ultima sa cifră este 0 sau 5. Numărul 4585 se termină în 5."
+
+  - code: M6-DV-019
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 3470 este divizibil cu 10."
+    answer:
+      correct: true
+    explanation: "Un număr este divizibil cu 10 dacă ultima sa cifră este 0."
+
+  - code: M6-DV-020
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 1255 este divizibil cu 2."
+    answer:
+      correct: false
+    explanation: "Un număr este divizibil cu 2 dacă ultima sa cifră este pară. Numărul 1255 se termină în 5."
+
+  - code: M6-DV-021
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Cifra x pentru care numărul 37x este divizibil cu 10 este …"
+    answer:
+      options: ["0", "3", "5", "7"]
+      correct: 1
+    explanation: "Pentru ca 37x să fie divizibil cu 10, ultima cifră trebuie să fie 0."
+
+  - code: M6-DV-022
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dintre numerele 1250, 1325, 1342 și 1403, cel care este divizibil cu 2 și cu 5 este …"
+    answer:
+      options: ["1250", "1325", "1342", "1403"]
+      correct: 1
+    explanation: "Numărul 1250 are ultima cifră 0, deci este divizibil cu 2 și cu 5. 1325 este impar, 1342 nu se termină în 0 sau 5, iar 1403 nu este divizibil nici cu 2, nici cu 5."
+
+  - code: M6-DV-023
+    section: subject_1
+    type: multiple_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Selectați toate numerele divizibile cu 2."
+    answer:
+      options: ["130", "275", "418", "999"]
+      correct: [1, 3]
+    explanation: "Numerele 130 și 418 au ultima cifră pară. Numerele 275 și 999 sunt impare."
+
+  - code: M6-DV-024
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 4812 este divizibil cu 4."
+    answer:
+      correct: true
+    explanation: "Un număr este divizibil cu 4 dacă numărul format din ultimele două cifre este divizibil cu 4. Aici 12 = 4 · 3."
+
+  - code: M6-DV-025
+    section: subject_1
+    type: short_answer
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Cel mai mic număr natural de trei cifre divizibil cu 10 este egal cu …"
+    answer:
+      kind: number
+      value: "100"
+    explanation: "Cel mai mic număr de trei cifre este 100, iar acesta se termină în 0, deci este divizibil cu 10."
+
+  - code: M6-DV-026
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Cifra x pentru care numărul 52x este divizibil cu 9 este …"
+    answer:
+      options: ["0", "2", "4", "7"]
+      correct: 2
+    explanation: "Trebuie ca 5 + 2 + x = 7 + x să fie divizibil cu 9, deci x = 2 (numărul 522)."
+
+  - code: M6-DV-027
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 3456 este divizibil cu 9."
+    answer:
+      correct: true
+    explanation: "Suma cifrelor este 3 + 4 + 5 + 6 = 18, divizibilă cu 9."
+
+  - code: M6-DV-028
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul 214 este divizibil cu 3."
+    answer:
+      correct: false
+    explanation: "Suma cifrelor este 2 + 1 + 4 = 7, care nu este divizibilă cu 3."
+
+  - code: M6-DV-029
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul divizibil cu 3 din lista următoare este …"
+    answer:
+      options: ["124", "205", "401", "312"]
+      correct: 4
+    explanation: "Pentru 312, suma cifrelor este 3 + 1 + 2 = 6, divizibilă cu 3. Pentru 124, 205 și 401 sumele cifrelor sunt 7, 7 și 5."
+
+  - code: M6-DV-030
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numărul divizibil cu 6 din lista următoare este …"
+    answer:
+      options: ["115", "204", "301", "410"]
+      correct: 2
+    explanation: "Numărul 204 este par și are suma cifrelor 6 (divizibilă cu 3), deci este divizibil cu 2 și cu 3, adică cu 6."
+
+  - code: M6-DV-031
+    section: subject_1
+    type: multiple_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Selectați toate numerele divizibile cu 9."
+    answer:
+      options: ["189", "215", "234", "406"]
+      correct: [1, 3]
+    explanation: "Sumele cifrelor sunt 18 pentru 189, 8 pentru 215, 9 pentru 234 și 10 pentru 406. Sunt divizibile cu 9 doar 189 și 234."
+
+  - code: M6-DV-032
+    section: subject_1
+    type: short_answer
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Cea mai mare cifră x pentru care numărul 4x6 este divizibil cu 3 este egală cu …"
+    answer:
+      kind: number
+      value: "8"
+    explanation: "4 + x + 6 = 10 + x trebuie să fie divizibil cu 3, deci x poate fi 2, 5 sau 8. Cea mai mare valoare este 8."
+
+  - code: M6-DV-033
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Orice număr natural divizibil cu 9 este divizibil și cu 3."
+    answer:
+      correct: true
+    explanation: "9 = 3 · 3, deci orice multiplu al lui 9 este și multiplu al lui 3."
+
+  - code: M6-DV-034
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dacă un număr natural este divizibil cu 4, atunci el este divizibil și cu 2."
+    answer:
+      correct: true
+    explanation: "4 = 2 · 2, deci orice multiplu al lui 4 este și multiplu al lui 2."
+
+  - code: M6-DV-035
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dacă un număr natural este divizibil cu 3, atunci el este divizibil și cu 9."
+    answer:
+      correct: false
+    explanation: "Contraexemplu: numărul 6 este divizibil cu 3, dar nu este divizibil cu 9."
+
+  - code: M6-DV-036
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dacă numerele b și c sunt divizibile cu 5, atunci și suma b + c este divizibilă cu 5."
+    answer:
+      correct: true
+    explanation: "Dacă b = 5 · m și c = 5 · n, atunci b + c = 5 · (m + n)."
+
+  - code: M6-DV-037
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dacă suma b + c este divizibilă cu 3, atunci b și c sunt divizibile cu 3."
+    answer:
+      correct: false
+    explanation: "Contraexemplu: b = 1 și c = 2. Suma 3 este divizibilă cu 3, dar 1 și 2 nu sunt."
+
+  - code: M6-DV-038
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Dacă a este un număr natural divizibil cu 7, atunci numărul care este sigur divizibil cu 7 este …"
+    answer:
+      options: ["a + 3", "a + 5", "a + 14", "a + 8"]
+      correct: 3
+    explanation: "a și 14 sunt multipli ai lui 7, deci și suma a + 14 este multiplu al lui 7."
+
+  - code: M6-DV-039
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numerele 4 și 9 sunt prime între ele."
+    answer:
+      correct: true
+    explanation: "4 = 2² și 9 = 3², deci nu au niciun divizor comun diferit de 1."
+
+  - code: M6-DV-040
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numerele 21 și 35 sunt prime între ele."
+    answer:
+      correct: false
+    explanation: "21 = 3 · 7 și 35 = 5 · 7 au divizorul comun 7."
+
+  - code: M6-DV-041
+    section: subject_1
+    type: single_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Numerele prime între ele sunt …"
+    answer:
+      options: ["12 și 18", "8 și 15", "21 și 28", "10 și 25"]
+      correct: 2
+    explanation: "8 = 2³ și 15 = 3 · 5 nu au divizori comuni în afară de 1. Celelalte perechi au divizori comuni: 6, 7 și 5."
+
+  - code: M6-DV-042
+    section: subject_1
+    type: multiple_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Selectați toate perechile formate din numere prime între ele."
+    answer:
+      options: ["9 și 10", "6 și 15", "7 și 12", "16 și 24"]
+      correct: [1, 3]
+    explanation: "9 și 10, respectiv 7 și 12, nu au divizori comuni în afară de 1. Perechile 6 și 15, respectiv 16 și 24, au divizorii comuni 3, respectiv 8."
+
+  - code: M6-DV-043
+    section: subject_1
+    type: dual_choice
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Orice două numere naturale consecutive sunt prime între ele."
+    answer:
+      correct: true
+    explanation: "Un divizor comun al lui n și n + 1 ar divide și diferența lor, adică 1."
+
+  - code: M6-DV-044
+    section: subject_1
+    type: short_answer
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Cel mai mare divizor comun al numerelor {a} și {b} este egal cu …"
+    parameters:
+      values:
+        a: { random: { min: 1, max: 100 } }
+        b: { random: { min: 1, max: 100 } }
+      conditions: ["a != b"]
+      answer: "gcd(a, b)"
+    answer:
+      kind: number
+      powers: true                         # the Candidate may answer as a product of powers
+    explanation: "Se descompun cele două numere în factori primi și se iau factorii comuni la puterea cea mai mică."
+
+  - code: M6-DV-045
+    section: subject_1
+    type: short_answer
+    grade_level: 6
+    difficulty: easy
+    points: 5
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: "Cel mai mic multiplu comun al numerelor {a} și {b} este egal cu …"
+    parameters:
+      values:
+        a: { random: { min: 1, max: 100 } }
+        b: { random: { min: 1, max: 100 } }
+      conditions: ["a != b"]
+      answer: "lcm(a, b)"
+    answer:
+      kind: number
+      powers: true                         # the Candidate may answer as a product of powers
+    explanation: "Se descompun cele două numere în factori primi și se iau factorii comuni și necomuni la puterea cea mai mare."
+
+  - code: M6-DV-046
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră numerele naturale de trei cifre de forma 7x5, unde x este cifră.
+      a) Determinați toate valorile cifrei x pentru care numărul 7x5 este divizibil cu 3.
+      b) Scrieți cel mai mare număr de forma 7x5 care este divizibil cu 15.
+    barem:
+      - { step: "a) Aplicarea criteriului de divizibilitate cu 3: 7 + x + 5 = 12 + x divizibil cu 3", points: 4 }
+      - { step: "a) Determinarea valorilor x = 0, 3, 6 sau 9", points: 6 }
+      - { step: "b) Justificarea divizibilității cu 5 (ultima cifră este 5), 15 = 3 · 5, (3,5)=1, atunci divizibil cu 15 înseamnă divizibili cu 3 și cu 5", points: 4 }
+      - { step: "b) Cel mai mare număr este 795 (x = 9)", points: 6 }
+
+  - code: M6-DV-047
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră numerele naturale de patru cifre de forma 5x2y, unde x și y sunt cifre.
+      a) Determinați cifra y știind că numărul 5x2y este divizibil cu 10.
+      b) Determinați toate numerele de forma 5x2y care sunt divizibile cu 30.
+    barem:
+      - { step: "a) Un număr este divizibil cu 10 dacă ultima cifră este 0, deci y = 0", points: 6 }
+      - { step: "b) Un număr este divizibil cu 30 dacă este divizibil cu 10 și cu 3; aplicarea criteriului de divizibilitate cu 3: 7 + x divizibil cu 3", points: 5 }
+      - { step: "b) Determinarea valorilor x = 2, 5 sau 8", points: 5 }
+      - { step: "b) Scrierea numerelor 5220, 5520 și 5820", points: 4 }
+
+
+  - code: M6-DV-048
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră numerele naturale de patru cifre de forma 3a1b, unde a și b sunt cifre.
+      a) Determinați cifra a pentru care numărul 3a10 este divizibil cu 9.
+      b) Determinați toate numerele de forma 3a1b care sunt divizibile cu 5 și cu 9.
+    barem:
+      - { step: "a) Aplicarea criteriului de divizibilitate cu 9: 3 + a + 1 + 0 = 4 + a divizibil cu 9", points: 4 }
+      - { step: "a) Determinarea cifrei a = 5", points: 4 }
+      - { step: "a) Scrierea numărului 3510", points: 2 }
+      - { step: "b) Divizibilitatea cu 5: cifra b este 0 sau 5", points: 3 }
+      - { step: "b) Cazul b = 0: se obține numărul 3510", points: 2 }
+      - { step: "b) Cazul b = 5: 9 + a divizibil cu 9, deci a = 0 sau a = 9", points: 3 }
+      - { step: "b) Scrierea numerelor 3510, 3015 și 3915", points: 2 }
+
+  - code: M6-DV-049
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră numerele naturale de patru cifre de forma 1x4y, unde x și y sunt cifre.
+      a) Determinați cifrele y pentru care numărul 1x4y este divizibil cu 4.
+      b) Determinați toate numerele de forma 1x4y care sunt divizibile cu 4 și cu 9.
+    barem:
+      - { step: "a) Criteriul de divizibilitate cu 4: numărul 4y format din ultimele două cifre trebuie să fie divizibil cu 4", points: 4 }
+      - { step: "a) 4y poate fi 40, 44 sau 48", points: 3 }
+      - { step: "a) y = 0, 4 sau 8", points: 3 }
+      - { step: "b) Criteriul de divizibilitate cu 9: 5 + x + y divizibil cu 9", points: 2 }
+      - { step: "b) Pentru y = 0 se obține x = 4, numărul 1440", points: 2 }
+      - { step: "b) Pentru y = 4 se obține x = 0 sau x = 9, numerele 1044 și 1944", points: 3 }
+      - { step: "b) Pentru y = 8 se obține x = 5, numărul 1548", points: 3 }
+
+  - code: M6-DV-050
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C4
+      description: Aplică criteriile de divizibilitate cu 2, 3, 4, 5, 6, 9 și 10.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră numerele naturale de trei cifre de forma x7y, unde x și y sunt cifre și x este diferit de 0.
+      a) Determinați numărul x7y știind că este divizibil cu 10 și cu 9.
+      b) Determinați câte numere de forma x7y sunt divizibile cu 3.
+    barem:
+      - { step: "a) Divizibilitatea cu 10 implică y = 0", points: 3 }
+      - { step: "a) Divizibilitatea cu 9: 7 + x divizibil cu 9, deci x = 2", points: 4 }
+      - { step: "a) Numărul este 270", points: 3 }
+      - { step: "b) Criteriul de divizibilitate cu 3: x + 7 + y divizibil cu 3", points: 3 }
+      - { step: "b) Pentru x = 2, 5 sau 8, cifra y poate fi 0, 3, 6 sau 9: 3 · 4 = 12 numere", points: 3 }
+      - { step: "b) Pentru celelalte 6 valori ale lui x, cifra y are câte 3 valori: 6 · 3 = 18 numere", points: 2 }
+      - { step: "b) În total sunt 30 de numere", points: 2 }
+
+  - code: M6-DV-051
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C1
+      description: Recunoaște și determină multiplii, divizorii, numerele prime și numerele compuse.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      a) Determinați toți divizorii naturali ai numărului 48.
+      b) Calculați suma divizorilor naturali ai numărului 48.
+    barem:      
+      - { step: "a) Lista completă a divizorilor: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48", points: 10 }
+      - { step: "b) Gruparea divizorilor în perechi (sau adunarea directă)", points: 6 }
+      - { step: "b) Suma divizorilor este 124", points: 4 }
+
+  - code: M6-DV-052
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră numărul A = 2 + 2² + 2³ + 2⁴ + 2⁵ + 2⁶.
+      a) Calculați A.
+      b) Arătați că A este divizibil cu 14.
+    barem:
+      - { step: "a) Calculul puterilor: 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, 2⁶ = 64", points: 4 }
+      - { step: "a) A = 126", points: 6 }
+      - { step: "b) Scrierea A = 14 · 9 (direct, sau prin grupare: A = 14 + 2³ · 14)", points: 6 }
+      - { step: "b) Concluzia: A este divizibil cu 14", points: 4 }
+
+  - code: M6-DV-053
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră n un număr natural.
+      a) Arătați că numerele n și n + 1 sunt prime între ele.
+      b) Arătați că numărul n · (n + 1) este par.
+    barem:
+      - { step: "a) Fie d un divizor comun al numerelor n și n + 1", points: 3 }
+      - { step: "a) d divide diferența (n + 1) − n = 1", points: 3 }
+      - {step: "a) Cum d>=1", points : 1}
+      - { step: "a) Concluzia: d = 1, deci n și n + 1 sunt prime între ele", points: 3 }
+      - { step: "b) Cazul n par: produsul are factorul n par", points: 3 }
+      - { step: "b) Cazul n impar: n + 1 este par, deci produsul este par", points: 4 }
+      - { step: "b) Concluzia: n · (n + 1) este par", points: 3 }
+
+  - code: M6-DV-054
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră n un număr natural pentru care n + 1 divide n + 7.
+      a) Arătați că n + 1 este divizor al lui 6.
+      b) Determinați numerele naturale n.
+    barem:
+      - { step: "a) Scrierea n + 7 = (n + 1) + 6", points: 4 }
+      - { step: "a) n + 1 divide n + 1 și n + 7, deci divide diferența lor, adică 6", points: 6 }
+      - { step: "b) Divizorii lui 6 sunt 1, 2, 3, 6", points: 3 }
+      - { step: "b) n + 1 poate fi 1, 2, 3 sau 6, deci n poate fi 0, 1, 2 sau 5", points: 5 }
+      - { step: "b) Verificarea soluțiilor", points: 2 }
+
+  - code: M6-DV-055
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C3
+      description: Aplică proprietățile relației de divizibilitate în mulțimea numerelor naturale.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră numărul A = abab, scris în baza 10, cu a diferit de 0.
+      a) Arătați că A = 101 · (10a + b) și că A este număr compus.
+      b) Determinați câte numere de forma abab sunt divizibile cu 5.
+    barem:
+      - { step: "a) A = 1000a + 100b + 10a + b = 1010a + 101b", points: 3 }
+      - { step: "a) A = 101 · (10a + b)", points: 3 }
+      - { step: "a) 101 este divizor al lui A, diferit de 1 și de A (deoarece 10a + b este cel puțin 10), deci A este compus", points: 4 }
+      - { step: "b) A este divizibil cu 5 dacă și numai dacă b = 0 sau b = 5", points: 4 }
+      - { step: "b) Cifra a are 9 valori (1, …, 9), iar cifra b are 2 valori", points: 3 }
+      - { step: "b) În total sunt 9 · 2 = 18 numere", points: 3 }
+
+  - code: M6-DV-056
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C5
+      description: Rezolvă probleme cu context folosind divizibilitatea, c.m.m.d.c. și c.m.m.m.c.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Un croitor are două bucăți de pânză, una de 84 m și una de 126 m. El vrea să le taie în bucăți de aceeași lungime, cât mai lungi, fără rest.
+      a) Aflați lungimea maximă a unei bucăți.
+      b) Aflați numărul total de bucăți obținute.
+    barem:
+      - { step: "a) Descompunerile 84 = 2² · 3 · 7 și 126 = 2 · 3² · 7", points: 4 }
+      - { step: "a) Lungimea maximă este c.m.m.d.c. al numerelor 84 și 126, adică 42 m", points: 6 }
+      - { step: "b) 84 : 42 = 2 bucăți și 126 : 42 = 3 bucăți", points: 6 }
+      - { step: "b) În total se obțin 5 bucăți", points: 4 }
+
+  - code: M6-DV-057
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C5
+      description: Rezolvă probleme cu context folosind divizibilitatea, c.m.m.d.c. și c.m.m.m.c.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Două autobuze pleacă simultan din stație la ora 8:00. Primul autobuz revine în stație la fiecare 12 minute, iar al doilea la fiecare 18 minute.
+      a) După cât timp se află din nou amândouă în stație, pentru prima dată?
+      b) La ce oră se află amândouă în stație a treia oară? (Nu se numără plecarea de la ora 8:00.)
+    barem:
+      - { step: "a) Timpul căutat este cel mai mic multiplu comun al numerelor 12 și 18", points: 4 }
+      - { step: "a) c.m.m.m.c. al numerelor 12 și 18 este 36, deci după 36 de minute", points: 6 }
+      - { step: "b) A treia oară se întâlnesc după 3 · 36 = 108 minute", points: 5 }
+      - { step: "b) 108 minute = 1 h 48 min, deci la ora 9:48", points: 5 }
+
+  - code: M6-DV-058
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C5
+      description: Rezolvă probleme cu context folosind divizibilitatea, c.m.m.d.c. și c.m.m.m.c.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      La o competiție participă între 100 și 150 de elevi. Ei pot fi așezați în rânduri complete de câte 6, de câte 8 sau de câte 9 elevi.
+      a) Calculați c.m.m.m.c. al numerelor 6, 8 și 9.
+      b) Aflați numărul de elevi.
+    barem:
+      - { step: "a) Descompunerile 6 = 2 · 3, 8 = 2³ și 9 = 3²", points: 2 }
+      - { step: "a) c.m.m.m.c. al numerelor 6, 8 și 9 este 2³ · 3² = 72", points: 8 }
+      - { step: "b) Numărul de elevi este un multiplu nenul de 72: 72, 144, 216, …", points: 4 }
+      - { step: "b) Din condiția că numărul este între 100 și 150 rezultă 144 de elevi", points: 6 }
+
+  - code: M6-DV-059
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Un număr natural n împărțit la 4, 6, respectiv 10 dă restul 3.
+      a) Arătați că n = 60k + 3, unde k este număr natural.
+      b) Determinați cel mai mic număr n de acest fel care este divizibil cu 7.
+    barem:
+      - { step: "a) Din Teorema Împărțirii cu rest rezultă că n=4*c_1+3, n=6*c_2+3, n=10*c_3+3, unde c_1,c_2,c_3 sunt câturile împărțirii lui n la 4,6, respectiv 10", points: 2}
+      - { step: "a) n − 3 este multiplu comun al numerelor 4, 6 și 10", points: 2 }
+      - { step: "a) c.m.m.m.c. al numerelor 4, 6 și 10 este 60", points: 4 }
+      - { step: "a) n − 3 = 60k, k natural, deci n = 60k + 3", points: 2 }
+      - { step: "b) Pentru k = 0 se obține n = 3, care nu este divizibil cu 7", points: 3 }
+      - { step: "b) Pentru k = 1 se obține n = 63 = 7 · 9, divizibil cu 7", points: 4 }
+      - { step: "b) Concluzia: cel mai mic număr cerut este 63", points: 3 }
+
+  - code: M6-DV-060
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră a și b două numere naturale nenule, cu a < b, astfel încât a + b = 60 și c.m.m.d.c. al numerelor a și b este 12.
+      a) Arătați că a = 12x și b = 12y, unde x și y sunt numere naturale prime între ele, cu x + y = 5.
+      b) Determinați numerele a și b.
+    barem:
+      - { step: "a) Din c.m.m.d.c. = 12 rezultă a = 12x și b = 12y, cu x și y prime între ele", points: 6 }      
+      - { step: "a) 12 · (x + y) = 60, deci x + y = 5", points: 4 }
+      - { step: "b) Perechile (x, y) cu x < y, prime între ele și cu suma 5: (1, 4) și (2, 3)", points: 5 }
+      - { step: "b) Perechile (a, b): (12, 48) și (24, 36)", points: 3 }
+      - { step: "b) Verificarea soluțiilor", points: 2 }
+
+  - code: M6-DV-061
+    section: subject_2
+    type: structured_problem
+    grade_level: 6
+    difficulty: medium
+    points: 20
+    competence:
+      code: C2
+      description: Determină c.m.m.d.c. și c.m.m.m.c. și identifică numerele prime între ele.
+    topic: Divizibilitate
+    pools: [Divizibilitate – clasa a VI-a]
+    statement: |
+      Se consideră a și b două numere naturale nenule, cu a < b, astfel încât c.m.m.d.c. al numerelor a și b este {x} și a · b = {p}.
+      a) Arătați că a = {x} · m și b = {x} · n, unde m și n sunt numere naturale prime între ele.
+      b) Determinați numerele a și b.
+    parameters:
+      values:
+        x: { random: { min: 5, max: 20 } }
+        y: { random: { min: 2, max: 30 } }
+        p: { calculated: "x · x · y" }
+    barem:
+      - { step: "a) Din c.m.m.d.c. = {x} rezultă a = {x} · m și b = {x} · n, cu m și n numere naturale prime între ele", points: 10 }
+      - { step: "b) Din a · b = {p} rezultă {x}² · m · n = {p}, deci m · n = {y}", points: 2}
+      - { step: "b) Scrierea perechilor (m, n) cu m < n, m · n = {y} și m, n prime între ele", points: 3 }
+      - { step: "b) Calculul numerelor a = {x} · m și b = {x} · n pentru fiecare pereche", points: 3 }
+      - { step: "b) Verificarea soluțiilor", points: 2 }

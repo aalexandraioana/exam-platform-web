@@ -207,3 +207,15 @@ it('answers 409, not 500, if two starts ever reach the database together', funct
     $this->postJson("/api/candidate/exams/{$s['exam']->id}/attempts")->assertConflict()->assertJsonPath('code', 'attempt_open');
     expect(Attempt::where('exam_id', $s['exam']->id)->pluck('id')->all())->toBe([$only->id]);
 });
+
+it('tells the exam room which short answers take powers, never the key itself (D-064)', function () {
+    $s = attemptSetup();
+    $s['questions']['values']->update(['answer_key' => ['kind' => 'number', 'powers' => true]]);
+    signInAs($s['candidate']);
+
+    $items = collect($this->postJson("/api/candidate/exams/{$s['exam']->id}/attempts")->assertCreated()->json('attempt.items'));
+    $short = $items->firstWhere('type', 'short_answer');
+    expect($short['accepts_powers'])->toBeTrue()
+        ->and($short)->not->toHaveKey('answer_key')
+        ->and($items->firstWhere('type', 'single_choice'))->not->toHaveKey('accepts_powers');
+});

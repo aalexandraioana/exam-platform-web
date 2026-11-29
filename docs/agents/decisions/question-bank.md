@@ -24,9 +24,8 @@
 - **Source:** user · confidence high
 
 ## D-017 · Answer matching rules for numbers and text
-- **Status:** approved
+- **Status:** superseded-by D-064
 - **Date:** 2026-11-22
-- **Confirmed:** 2026-11-26
 - **Rule:** Numeric answers accept both decimal separators ("2,5" and "2.5"); a fraction answer must be in the form the Examiner expects (an equal value in another form is wrong). Text answers are compared after ignoring case, extra whitespace and diacritics, against an Examiner-defined list of accepted answers. D-006 (tolerance 0) still holds.
 - **Why:** Romanian notation uses the decimal comma, and 6th-grade ratio work often expects a specific fraction form; short answers such as "se înjumătățesc" are often typed without diacritics.
 - **Rejected:** Accepting any equal-valued fraction; strict exact text matching; numeric-only short answers.
@@ -137,3 +136,13 @@
 - **Rejected:** Ready without a topic (a question could then only match Items set to "any"); treating every saved question as usable.
 - **Evidence:** supersedes D-042; D-057, D-058
 - **Source:** user (approved proposal, 2026-11-24) · confidence high
+
+## D-064 · Answer matching rules for numbers and text, with powers where a question allows them
+- **Status:** approved
+- **Date:** 2026-11-29
+- **Confirmed:** 2026-11-29
+- **Rule:** Numeric answers accept both decimal separators ("2,5" and "2.5"); a fraction answer must be in the form the Examiner expects (an equal value in another form is wrong). Text answers are compared after ignoring case, extra whitespace and diacritics, against an Examiner-defined list of accepted answers. D-006 (tolerance 0) still holds. One exception, only where a question's number answer key has `powers: true`: the Candidate may also answer with a product of whole numbers and powers (`2^3·3^2`, `2³·3²`; multiplication `·`, `*`, `×` or `x`), graded by its value. Plain factors count (`8·9` = 72); no other operations. The exam room then offers the full keyboard and says so.
+- **Why:** M6-DV-045 (c.m.m.m.c. of two numbers up to 100) can reach 9 900; Candidates write such results as products of prime powers, as on paper (user, 2026-11-29). Opt-in, so every other numeric answer keeps D-017's rule.
+- **Rejected:** Powers accepted on every numeric answer; any arithmetic (+, −, :, brackets) in Candidate answers, which would let the formula itself be typed; prime factors only.
+- **Evidence:** supersedes D-017; docs/agents/questions/question-bank.md:Q-052; backend/app/Support/Math/AnswerMatcher.php
+- **Source:** user · confidence high

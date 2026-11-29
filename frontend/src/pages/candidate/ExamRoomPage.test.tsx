@@ -136,6 +136,26 @@ describe('ExamRoomPage (DS-004, P7b)', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('/candidate/attempts/12?item=3')
   })
 
+  it('offers the full keyboard and the powers hint only where the answer may be a product of powers (D-064)', async () => {
+    const powers = attempt()
+    powers.items[1] = { ...powers.items[1], accepts_powers: true }
+    api(json(200, { attempt: powers }))
+    renderRoom(2)
+
+    const box = await screen.findByLabelText('Răspunsul tău')
+    expect(box).toHaveAttribute('inputmode', 'text')
+    expect(screen.getByText('Poți scrie răspunsul și ca produs de puteri, de ex. 2^3·3^2.')).toBeInTheDocument()
+    expect(screen.queryByText('Poți scrie zecimalele cu virgulă sau cu punct (2,5 sau 2.5).')).not.toBeInTheDocument()
+  })
+
+  it('keeps the decimal keypad on an ordinary short answer', async () => {
+    api()
+    renderRoom(2)
+
+    expect(await screen.findByLabelText('Răspunsul tău')).toHaveAttribute('inputmode', 'decimal')
+    expect(screen.queryByText(/produs de puteri/)).not.toBeInTheDocument()
+  })
+
   it('saves true/false as a boolean and Subject II steps as text', async () => {
     const puts = api()
     renderRoom(4)

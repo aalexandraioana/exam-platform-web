@@ -53,6 +53,9 @@ it('checks the answer key of each type', function (string $type, ?array $key, st
     'bad number' => ['short_answer', ['kind' => 'number', 'value' => '2,5,1'], 'invalid_answer_key'],
     'bad fraction' => ['short_answer', ['kind' => 'fraction', 'value' => '3/0'], 'invalid_answer_key'],
     'no kind' => ['short_answer', ['value' => '2'], 'invalid_answer_key'],
+    'powers not true/false' => ['short_answer', ['kind' => 'number', 'value' => '2', 'powers' => 'da'], 'invalid_answer_key'],
+    'powers on text' => ['short_answer', ['kind' => 'text', 'accepted' => ['doi'], 'powers' => true], 'invalid_answer_key'],
+    'powers on a fraction' => ['short_answer', ['kind' => 'fraction', 'value' => '3/4', 'powers' => true], 'invalid_answer_key'],
 ]);
 
 it('accepts every valid answer key', function (string $type, array $key) {
@@ -64,6 +67,8 @@ it('accepts every valid answer key', function (string $type, array $key) {
     ['short_answer', ['kind' => 'text', 'accepted' => ['se înjumătățește']]],
     ['short_answer', ['kind' => 'number', 'value' => '-2,5']],
     ['short_answer', ['kind' => 'fraction', 'value' => '3/4']],
+    ['short_answer', ['kind' => 'number', 'value' => '72', 'powers' => true]],
+    ['short_answer', ['kind' => 'number', 'value' => '72', 'powers' => false]],
 ]);
 
 it('needs a barem that adds up to the points when one is used (D-031)', function () {
@@ -92,4 +97,10 @@ it('refuses a fraction answer with values (Q-051)', function () {
     $values = ['p' => ['random' => ['min' => 2, 'max' => 5]]];
     expect(readinessOf(['statement' => '{p}', 'answer_key' => ['kind' => 'fraction', 'value' => '3/4'], 'parameters' => ['values' => $values, 'answer' => 'p'], 'status' => 'draft']))
         ->toBe(['fraction_with_values:answer_key']);
+});
+
+it('makes a gcd question with named values Ready (Q-052)', function () {
+    $values = ['a' => ['random' => ['min' => 1, 'max' => 100]], 'b' => ['random' => ['min' => 1, 'max' => 100]]];
+    expect(readinessOf(['statement' => 'c.m.m.d.c.({a}, {b}) = …', 'answer_key' => ['kind' => 'number', 'powers' => true],
+        'parameters' => ['values' => $values, 'conditions' => ['a != b'], 'answer' => 'lcm(a, b)']]))->toBe([]);
 });

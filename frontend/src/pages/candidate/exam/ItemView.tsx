@@ -72,9 +72,9 @@ export default function ItemView({ item, answer, disabled, onChange, onLeave, ph
         <TextField
           id={`${id}-short`}
           label={t('room.shortLabel')}
-          help={t('room.shortHint')}
+          help={t(item.accepts_powers ? 'room.powersHint' : 'room.shortHint')}
           className="font-mono"
-          inputMode="decimal"
+          inputMode={item.accepts_powers ? 'text' : 'decimal'}
           autoComplete="off"
           disabled={disabled}
           value={typeof value === 'string' ? value : ''}

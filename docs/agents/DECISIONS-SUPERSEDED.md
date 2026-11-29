@@ -28,6 +28,7 @@
 - D-002 · Laravel 11 REST API backend with React + Vite SPA · _superseded-by D-036_
 
 ### [Question bank](decisions/question-bank.md)
+- D-017 · Answer matching rules for numbers and text · _superseded-by D-064_
 - D-018 · Fixed questions by default, two parameterization forms · _superseded-by D-024_
 - D-030 · Small fixed competence list · _superseded-by D-039_
 - D-032 · Draft and Ready question status · _superseded-by D-042_

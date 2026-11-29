@@ -22,6 +22,8 @@ export interface AnswerKey {
   kind?: 'text' | 'number' | 'fraction'
   accepted?: string[]
   value?: string
+  /** Number answers only: also accept a product of powers (D-064). */
+  powers?: boolean
 }
 
 export type ValueDefinition = { fixed: number } | { random: { min: number; max: number; except?: number[] } } | { calculated: string }

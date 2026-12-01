@@ -135,3 +135,10 @@
 - **Blocks:** P4c
 - **Context:** The repo is public, so committed answer keys can be read by pilot Candidates; Render's free plan has no server shell; D-059 decides when a question can be Ready.
 - **Answer:** questions.yaml is committed (no .gitignore), knowing its answer keys are public. A question that is well-formed but incomplete loads as Draft, with what it still needs listed; complete ones load as Ready. The live load runs from the user's machine with `app:load-questions <email>` against the live database URL (read with `read -s`, `sslmode=require`). (Answered 2026-11-26.)
+
+## Q-100 · How does the Examiner close the open question in the bank editor?
+- **Status:** answered
+- **Date:** 2026-12-01
+- **Blocks:** none (found in the pilot dry run)
+- **Context:** DS-007: the opened question stayed in the editor until another was picked, even when a filter hid it from the list. Unsaved edits are already dropped without a warning when switching questions.
+- **Answer:** Two ways: a close (X) button in the editor's header, and clicking the open question's row (or its code) again. Filters do not close it, and there is no Esc shortcut. Closing drops unsaved edits without a warning, the same as switching questions. (Answered 2026-12-01.)

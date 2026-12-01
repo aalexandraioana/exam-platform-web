@@ -114,3 +114,34 @@ for (const theme of ['light', 'dark'] as const) {
     }
   }
 }
+
+// PATTERN-002: a long option (a competence's description) stops before the chevron instead of running under it.
+test('the competence select keeps its text clear of the chevron', async ({ page }) => {
+  await mockBank(page)
+  await page.addInitScript(() => localStorage.setItem('auth_token', '1|e2e'))
+  await page.goto('/examiner/questions?q=12')
+  const select = page.getByLabel('Competență', { exact: true })
+  await expect(select).toBeVisible()
+  await expect(select).toHaveCSS('padding-right', '44px') // space-3 on both sides of a 20 px icon
+})
+
+// With a long list (the whole bank), scrolling over the sticky editor scrolls the editor, not the list,
+// down to its last field and its buttons.
+test('the editor scrolls on its own beside a long question list', async ({ page }) => {
+  const long = Array.from({ length: 60 }, (_, i) => ({ ...questions[1], id: 100 + i, code: `M6-DV-${String(i + 1).padStart(3, '0')}` }))
+  await mockBank(page, [questions[1], ...long])
+  await page.addInitScript(() => localStorage.setItem('auth_token', '1|e2e'))
+  await page.setViewportSize({ width: 1440, height: 700 })
+  await page.goto('/examiner/questions?q=14')
+  const heading = page.getByRole('heading', { name: 'M6-RP-014' })
+  const save = page.getByRole('button', { name: 'Salvează' })
+  await expect(save).toBeAttached()
+  await heading.hover()
+  await page.mouse.wheel(0, 800) // a few notches over the editor
+  await expect(heading).not.toBeInViewport()
+  await expect(page.getByText('M6-DV-001', { exact: true })).toBeInViewport()
+  await expect(async () => {
+    await page.mouse.wheel(0, 600) // keep scrolling over the editor until its buttons show
+    await expect(save).toBeInViewport({ timeout: 500 })
+  }).toPass({ timeout: 10000 })
+})

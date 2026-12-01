@@ -219,3 +219,68 @@ it('gives the cohort note and no class statistics (D-019, Q-085)', function () {
         ->and(array_keys($body['exam']))->toBe(['id', 'title', 'score_policy', 'results_published_at', 'cohort_note'])
         ->and($body['exam']['cohort_note'])->toBe('Scrieți concluzia fiecărei demonstrații.');
 });
+
+// C-007 · DS-019: the exam's Examiner sees a whole handed-in Attempt, read-only, before or after
+// publication. Same items as the Candidate's results (built by the same ResultsResource), plus each
+// question's code and Attempt Item id, and the Candidate's name and number from the grading list.
+
+function attemptView(array $s, int $attemptId, ?User $as = null)
+{
+    signInAs($as ?? $s['examiner']);
+
+    return test()->getJson("/api/exams/{$s['exam']->id}/attempts/{$attemptId}");
+}
+
+it('shows the Examiner a whole submitted Attempt before the results are published (DS-019)', function () {
+    $s = resultsSetup();
+    $id = resultsTake($s, $s['candidate'], false);
+    resultsGrade($s, $id);
+
+    $response = attemptView($s, $id)->assertOk()
+        ->assertJsonPath('exam.id', $s['exam']->id)
+        ->assertJsonPath('exam.results_published_at', null)
+        ->assertJsonPath('candidate.name', $s['candidate']->name)
+        ->assertJsonPath('candidate.number', 1)
+        ->assertJsonPath('attempt.id', $id);
+    $items = collect($response->json('attempt.items'))->keyBy('position');
+
+    expect($items->keys()->all())->toBe([1, 2, 3, 4, 5, 6]);
+    expect($items[1])->toMatchArray([
+        'section' => 'subject_1', 'answer' => resultsShown($id, 1, [1])[0], 'correct' => resultsShown($id, 1, [2])[0], 'awarded_points' => 0,
+        'question_code' => resultsItem($id, 1)->question->code, 'attempt_item_id' => resultsItem($id, 1)->id,
+    ]);
+    expect($items[4]['correct'])->toBe(resultsShown($id, 4, [2, 3]));
+    expect($items[5])->toMatchArray(['section' => 'subject_2', 'awarded_points' => 10, 'comment' => 'La b) lipsește concluzia.', 'answer' => 'a) ∢B = 70°']);
+    expect((float) $response->json('attempt.subject_1_score'))->toBe((float) $s['exam']->attempts()->find($id)->subject_1_score);
+});
+
+it('shows the same items to the Examiner after publication, and leaves the Candidate\'s results unchanged', function () {
+    $s = resultsSetup();
+    $id = resultsTake($s, $s['candidate'], true);
+    resultsGrade($s, $id);
+    resultsPublish($s);
+
+    $examiner = collect(attemptView($s, $id)->assertOk()->json('attempt.items'));
+    $candidate = collect(resultsOf($s)->assertOk()->json('attempts.0.items'));
+
+    expect($examiner->map(fn ($item) => collect($item)->except(['question_code', 'attempt_item_id'])->all())->all())->toBe($candidate->all());
+    expect($candidate->first())->not->toHaveKeys(['question_code', 'attempt_item_id']);
+});
+
+it('shows an Attempt only to its exam\'s Examiner, and only an Attempt of that exam', function () {
+    $s = resultsSetup();
+    $id = resultsTake($s, $s['candidate'], true);
+
+    attemptView($s, $id, User::factory()->examiner()->create())->assertNotFound();
+    attemptView($s, $id, $s['candidate'])->assertForbidden();
+    $other = resultsSetup();
+    attemptView($s, resultsTake($other, $other['candidate'], true))->assertNotFound();
+});
+
+it('refuses an Attempt that is still running with attempt_open', function () {
+    $s = resultsSetup();
+    signInAs($s['candidate']);
+    $id = test()->postJson("/api/candidate/exams/{$s['exam']->id}/attempts")->assertCreated()->json('attempt.id');
+
+    attemptView($s, $id)->assertStatus(409)->assertJsonPath('code', 'attempt_open');
+});

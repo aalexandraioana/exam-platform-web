@@ -35,6 +35,7 @@
 ## Ce nu am terminat și de ce
 
 - _de completat la final (de ex. tipul „ordonare” nu există: profesoara nu îl folosește; la Subiectul I folosește răspuns scurt, completare, alegere multiplă și alegere duală (INTERVIEW.md, întrebarea 7; D-065); penalizarea la greșit și punctajul parțial la alegere multiplă sunt excluse prin D-005)._
+- Retragerea unei întrebări din biblioteca comună: publicarea e deocamdată definitivă; e dorită și rămâne pentru după predare (Q-101).
 
 ## Cum verifici twist-ul în 2 minute
 

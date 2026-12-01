@@ -170,4 +170,5 @@ To prevent scope creep and maintain alignment with the client's needs, the follo
 **Not done:**
 - The ordering question type: the teacher does not use it (D-065).
 - Negative marking and partial credit on multiple choice: excluded by the client's scoring rules (D-005).
+- Taking a question back out of the shared library: publishing is one-way for now; wanted, left for after delivery (Q-101).
 - _Pilot results and the item analysis of the pilot: see BANK.md once the pilot has run._

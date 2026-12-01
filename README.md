@@ -102,15 +102,15 @@ The platform enforces three distinct authorization tiers:
    - Takes active **Attempts** with persistent autosave, server-synchronized timer, and recovery across reloads/disconnections.
    - Sees no score until the **Examiner** publishes results; then accesses read-only review, scoring breakdowns, and **Examiner** feedback (D-019).
 2. **Examiner (Teacher):**
-   - Accounts are created by an Administrator; there is no Examiner self-registration (D-020).
+   - Accounts are created by an Administrator; there is no Examiner self-registration (D-054).
    - Creates classes, shares their join codes, and accepts or declines joining **Candidates** (D-028).
-   - Manages their private Question Bank (questions tagged with one of their own competences and any number of topic labels, a grade level, difficulty, Variants and value bounds (D-039)), and can publish questions to a shared library or copy others' into their own pool (D-027, D-030).
+   - Manages their private Question Bank (questions tagged with one of their own competences and one of their own topics, a grade level, difficulty, Variants and value bounds (D-058)), and can publish questions to a shared library or copy others' into their own pool (D-027, D-030).
    - Configures **Exam** templates (question draw rules, timing, deadlines) and publishes them to classes.
    - Manages the **Manual Grading Queue** to review and score **Subject 2** submissions with partial credit.
    - Accesses the **Item Analysis & Analytics Dashboard** (facility index, discrimination, distractor analysis, class average/median).
 3. **Administrator:**
-   - System-wide access to create **Examiner** accounts, manage **Candidates**, and set new passwords on request (D-020).
-   - Global oversight, supervision, and lifecycle management for all platform **Exams**.
+   - Creates **Examiner** accounts, sees every account, sets temporary passwords (the user chooses a new one at the next sign-in) and deactivates accounts (D-054).
+   - Sees every **Exam** on the platform, read-only (DS-012).
 
 ---
 
@@ -125,14 +125,14 @@ The platform enforces three distinct authorization tiers:
 - **Problemă structurată (Multi-step Problem):** Step-by-step reasoning or mathematical proof submitted for manual grading (Subject 2), supporting up to 3 photos of handwritten solution work per problem (JPG, PNG or HEIC, 10 MB each, D-026) alongside a step summary text area.
 
 > [!NOTE]
-> The blueprint and pool rules are decided in D-043 and D-041 ([docs/agents/DECISIONS.md](docs/agents/DECISIONS.md)). Each Examiner writes their own competences (a code and what is assessed); topics are only descriptive labels on questions (D-039).
+> The blueprint and pool rules are decided in D-043 and D-041 ([docs/agents/DECISIONS.md](docs/agents/DECISIONS.md)). Each Examiner writes their own competences (a code and what is assessed); each question has one topic from the Examiner's own list (D-058).
 
 ---
 
 ## 6. Screen Inventory & User Journeys
 
 ### Candidate Screens
-1. **Authentication:** Login, Register. A forgotten password is reset by an Administrator or the Examiner (D-020).
+1. **Authentication:** Login, Register. A forgotten password is reset by an Administrator, with a temporary password (D-054).
 2. **Dashboard:** Active **Exams**, upcoming **Exams**, past **Attempts** (submitted and awaiting grading, or graded), and published grades.
 3. **Exam Room / Taking View:** Authoritative countdown timer, autosave sync indicator, question navigator drawer, Subject 1 input components, Subject 2 text/step input areas, and explicit **Submission** trigger.
 4. **Results / Review View:** Post-assessment feedback, showing candidate answers, correct answers, examiner comments, and score breakdown.
@@ -145,8 +145,8 @@ The platform enforces three distinct authorization tiers:
 5. **Item Analysis & Analytics Dashboard:** Visual psychometric cards (difficulty %, point-biserial discrimination index, distractor frequency) and cohort stats (average, median).
 
 ### Administrator Screens
-1. **User Management:** Examiner account creation, role assignments, Candidate account oversight, password resets.
-2. **Exam Supervision:** Platform-wide directory of all active and archived exams.
+1. **User Management:** Examiner account creation, every account listed, temporary passwords, deactivation (DS-011).
+2. **Exam Supervision:** Platform-wide, read-only directory of all exams, filtered by state (DS-012).
 
 ---
 

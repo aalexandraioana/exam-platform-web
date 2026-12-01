@@ -171,4 +171,5 @@ To prevent scope creep and maintain alignment with the client's needs, the follo
 - The ordering question type: the teacher does not use it (D-065).
 - Negative marking and partial credit on multiple choice: excluded by the client's scoring rules (D-005).
 - Taking a question back out of the shared library: publishing is one-way for now; wanted, left for after delivery (Q-101).
+- Changing one Candidate's Subject I score by hand: Subject I stays auto-graded; a wrong key is corrected in the question bank and re-grades every Attempt (D-046). The Examiner can see each Candidate's whole Attempt read-only (DS-019); an override is a future possibility (Q-102).
 - _Pilot results and the item analysis of the pilot: see BANK.md once the pilot has run._

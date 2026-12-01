@@ -36,6 +36,7 @@
 
 - _de completat la final (de ex. tipul „ordonare” nu există: profesoara nu îl folosește; la Subiectul I folosește răspuns scurt, completare, alegere multiplă și alegere duală (INTERVIEW.md, întrebarea 7; D-065); penalizarea la greșit și punctajul parțial la alegere multiplă sunt excluse prin D-005)._
 - Retragerea unei întrebări din biblioteca comună: publicarea e deocamdată definitivă; e dorită și rămâne pentru după predare (Q-101).
+- Modificarea manuală a punctajului de la Subiectul I pentru un singur candidat: Subiectul I rămâne corectat automat; o cheie greșită se corectează în bancă și recalculează toate încercările (D-046). Examinatorul vede toată lucrarea unui candidat, fără s-o poată modifica (DS-019); modificarea manuală rămâne o posibilitate viitoare (Q-102).
 
 ## Cum verifici twist-ul în 2 minute
 

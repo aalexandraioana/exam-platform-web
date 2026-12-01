@@ -146,3 +146,13 @@
 - **Rejected:** Powers accepted on every numeric answer; any arithmetic (+, −, :, brackets) in Candidate answers, which would let the formula itself be typed; prime factors only.
 - **Evidence:** supersedes D-017; docs/agents/questions/question-bank.md:Q-052; backend/app/Support/Math/AnswerMatcher.php
 - **Source:** user · confidence high
+
+## D-065 · No ordering question type
+- **Status:** approved
+- **Date:** 2026-12-01
+- **Confirmed:** 2026-12-01
+- **Rule:** The question bank has no ordering ("ordonare") type. Subject I uses only the types the teacher uses: dual choice, single choice, multiple choice, and short answer / fill-in; Subject II uses the structured problem.
+- **Why:** The teacher does not use ordering items; for Subject I she uses short answer, fill-in, multiple choice and dual choice (INTERVIEW.md, question 7). The catalog lists ordering as a must, so the gap is recorded here.
+- **Rejected:** Building ordering anyway to match the catalog list, with no use in the client's tests.
+- **Evidence:** INTERVIEW.md question 7; README §7
+- **Source:** user (approved proposal, 2026-12-01) · confidence high

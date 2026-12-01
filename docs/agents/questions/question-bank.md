@@ -142,3 +142,9 @@
 - **Blocks:** none (found in the pilot dry run)
 - **Context:** DS-007: the opened question stayed in the editor until another was picked, even when a filter hid it from the list. Unsaved edits are already dropped without a warning when switching questions.
 - **Answer:** Two ways: a close (X) button in the editor's header, and clicking the open question's row (or its code) again. Filters do not close it, and there is no Esc shortcut. Closing drops unsaved edits without a warning, the same as switching questions. (Answered 2026-12-01.)
+
+## Q-101 · How does an Examiner take a question back out of the shared library?
+- **Status:** open
+- **Date:** 2026-12-01
+- **Blocks:** unpublishing from the library (not built; after delivery)
+- **Context:** Q-058 left unpublishing out of P4b. In the pilot dry run (2026-12-01) the user said it should be possible, and chose to leave it for later and flag it as not done. Still unanswered: what happens to copies other Examiners already made (D-040 makes them independent), where the action lives (question editor, library tab), who may do it (author only, or the Administrator too), and whether the question can be published again. It needs a C-004 change (a new endpoint), so a PROPOSAL before building.

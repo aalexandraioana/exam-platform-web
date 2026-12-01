@@ -1,12 +1,17 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { setToken } from '../../api/client'
 import { AuthProvider } from '../../auth/AuthProvider'
 import { bodyOf, examiner, json, mockApi } from '../../test/mockApi'
 import GradingPage from './GradingPage'
 
-function renderAt(path = '/examiner/exams/4/grading') {
+function Where() {
+  const location = useLocation()
+  return <p data-testid="where">{JSON.stringify({ path: location.pathname, state: location.state })}</p>
+}
+
+function renderAt(path: string | { pathname: string; state: unknown } = '/examiner/exams/4/grading') {
   setToken('1|t')
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -167,6 +172,38 @@ describe('GradingPage (DS-009)', () => {
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Ana Dumitru · itemul 8' })).toBeInTheDocument()
     expect(screen.getByText('Candidatul 1 din 2 · 1 din 2 probleme corectate')).toBeInTheDocument()
+  })
+
+  it('opens the Candidate\'s whole Attempt from the Candidate view, and comes back to the same answer (DS-019)', async () => {
+    mockApi(base)
+    setToken('1|t')
+    render(
+      <MemoryRouter initialEntries={['/examiner/exams/4/grading']}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/examiner/exams/:id/grading" element={<GradingPage />} />
+            <Route path="/examiner/exams/:id/attempts/:attemptId" element={<Where />} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Pe candidat' }))
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Ascunde numele candidaților' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Vezi toată lucrarea' }))
+
+    const where = JSON.parse((await screen.findByTestId('where')).textContent!)
+    expect(where.path).toBe('/examiner/exams/4/attempts/101')
+    expect(where.state).toMatchObject({ hideNames: true })
+  })
+
+  it('opens on the answer and view it was sent back to (DS-019)', async () => {
+    mockApi(base)
+    renderAt({ pathname: '/examiner/exams/4/grading', state: { mode: 'candidate', answerId: 52, hideNames: true } })
+
+    expect(await screen.findByRole('heading', { level: 2, name: 'Candidat #1 · itemul 8' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Pe candidat' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('checkbox', { name: 'Ascunde numele candidaților' })).toBeChecked()
   })
 
   it('marks answers and barem steps to check again after a barem change', async () => {

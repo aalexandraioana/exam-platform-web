@@ -291,3 +291,57 @@ Unealta: Claude Code (prompt liber, o comandă de test în Docker).
 Ce am cerut (pe scurt): Pașii pentru R2, apoi lămuriri la fiecare pas: token de cont sau de utilizator, dacă setarea cheilor în Render e sigură, ce înseamnă mesajul Render despre OIDC, ce buton aleg la salvare și dacă testul local e sigur.
 Ce am primit: Pașii pentru bucket (privat, fără CORS, numele din render.yaml), token (cont, Object Read & Write, doar pe bucket) și variabilele din Render. Asistentul mi-a spus să nu-i dau cheile în chat. Verificând dacă pasul 3 e sigur, a găsit în cod că o scriere refuzată de R2 nu dă eroare (`Photos.php:71`, cu `'throw' => false`), deci cheile trebuie testate înainte de pilot. A spus deschis că nu știa ce commit redeploy-ează Render și a verificat în deploy-urile GitHub că e chiar main (dd0b2f0). Mesajul OIDC al Render e pentru AWS, nu pentru R2. „Save only” nu aplică cheile, pentru că API-ul își pune setările în cache la pornire. Nu a creat un candidat de test pe site-ul live, ca să nu adauge date false lângă cele din pilot. M-a avertizat că în backend/.env existau deja rânduri AWS goale, care ar fi câștigat în fața celor adăugate la final.
 Ce am făcut cu ea: Am creat bucket-ul și token-ul, am pus cheile în Render cu „Save and deploy” și în backend/.env pentru test. Testul a scris, a citit și a șters un fișier în bucket. Verificarea completă, o fotografie încărcată în dry run, rămâne pentru mâine. Problema scrierii fără eroare intră pe lista de pe 1 decembrie.
+
+## 2026-11-29 · Banca de 60 de întrebări în questions.yaml
+Unealta: Claude Code (prompt liber).
+Ce am cerut (pe scurt): Am adus fișierul cu cele 60 de întrebări, revizuit de profesor (întrebările modificate de el marcate cu „x” lângă cod; eleva de clasa a VI-a nu a modificat nimic), și am cerut trecerea lor în `questions.yaml`, în formatul șablonului, cu jurnalul validării în BANK.md, plus ajutor la pool-uri și competențe.
+Ce am primit: Fișierul cu un singur pool și o singură temă, competențele unificate și parametrii în formatul șablonului; tabelul din BANK.md §1 cu cei doi validatori (S.F., profesor, și E.S., elevă în clasa a VI-a) și ce au corectat. Încărcarea locală a arătat că două întrebări (M6-DV-044 și M6-DV-045) nu puteau fi Ready, pentru că aveau nevoie de c.m.m.d.c. și c.m.m.m.c. în formule.
+Ce am făcut cu ea: Am cerut un singur pool și o singură temă pentru toate întrebările, după ce am întrebat dacă asta contrazice cerințele; am dat inițialele validatorilor (S.F. și E.S.). Problema celor două întrebări a dus la intrarea următoare.
+
+## 2026-11-29 · c.m.m.d.c. și c.m.m.m.c. în formule, răspunsuri ca puteri (D-064)
+Unealta: Claude Code (/plan, /build).
+Ce am cerut (pe scurt): Ca M6-DV-044 și M6-DV-045 să funcționeze: funcțiile gcd și lcm în formule și, pentru c.m.m.m.c., răspunsuri scrise ca produs de puteri, cum scriu elevii pe hârtie.
+Ce am primit: O propunere de decizie (D-064, care înlocuiește D-017): puterile se acceptă doar unde cheia întrebării are `powers: true`, fără alte operații, ca formula să nu poată fi tastată ca răspuns; sala de examen arată atunci tastatura completă și un mesaj. Testele au fost scrise înainte de cod. Toate cele 60 de întrebări au devenit Ready local.
+Ce am făcut cu ea: Am cerut să rămână numerele cum le-am scris, nu întrebările lăsate ca ciorne, și ca elevii să poată răspunde cu puteri când rezultatul e prea mare. Am revăzut cu asistentul ce am respins (inclusiv orice calcul în răspunsul candidatului) și am aprobat D-064 așa cum era. PR #24 a fost îmbinat și pus pe live pe 29 noiembrie, înainte de pilot.
+
+## 2026-12-01 · Încărcarea întrebărilor pe live și SUBMISSION.md
+Unealta: Claude Code (prompt liber).
+Ce am cerut (pe scurt): Pașii pentru încărcarea băncii pe baza de date live, lămuriri despre URL-ul bazei de date din Render, apoi ce pot face în timp ce se încarcă: am ales să începem documentele de predare.
+Ce am primit: Comanda, cu URL-ul citit cu `read -s` în terminalul meu, nu lipit în chat și nescris în vreun fișier; explicația că e normal să nu se vadă ce lipesc. În paralel, ciorna SUBMISSION.md, cu self-check-ul DoD și testele care dovedesc fiecare punct, și README-ul actualizat (link-uri live, diagrama arhitecturii, ce e făcut și ce nu). Pentru tipul „ordonare”, cerut de catalog, o propunere de decizie.
+Ce am făcut cu ea: Am încărcat banca: 60 Ready, 0 Draft. Am explicat că am lăsat „ordonare” deoparte pentru că profesoara nu îl folosește și am aprobat D-065. Am pornit cron-ul pentru predarea automată.
+
+## 2026-12-01 · Reparații după dry run
+Unealta: Claude Code (/build, Playwright în Docker).
+Ce am cerut (pe scurt): Reparații pentru ce am găsit în dry run: competențele lungi treceau peste săgeata listei derulante; editorul de întrebări nu se derula lângă lista nefiltrată; o întrebare rămânea deschisă până alegeai alta; un câmp se întindea lângă unul cu text de ajutor. Și de ce unele funcții nu mergeau din prima.
+Ce am primit: Trei PR-uri mici (#25, #26, #27), fiecare cu un test care pică fără reparație; la derulare, primul test trecea și fără reparație, iar asistentul l-a refăcut până a picat corect. Pentru închiderea întrebării, două întrebări de design (Q-100). Pentru „nu merge din prima”, cauza probabilă: codul vechi rămas în browser după un deploy.
+Ce am făcut cu ea: Am ales închiderea cu un X sau cu un nou clic pe rând și am aprobat fiecare push și merge. Când am cerut ca o întrebare publicată în biblioteca comună să poată fi retrasă, am decis să rămână pentru după predare, semnalată ca nefăcută (Q-101).
+
+## 2026-12-01 · Examinatorul vede toată lucrarea unui candidat (DS-019)
+Unealta: Claude Code (/plan, mock, /build).
+Ce am cerut (pe scurt): Dacă examinatorul poate vedea tot examenul unui candidat, ca să corecteze la nevoie și Subiectul I.
+Ce am primit: Două opțiuni: o vedere doar pentru citire a întregii lucrări (o schimbare a contractului C-007) sau modificarea manuală a punctajului la Subiectul I, care schimbă D-005. Planul pentru prima, mock-ul DS-019, apoi testele și codul. La CI, build-ul a picat pe un test e2e modificat după build-ul local; asistentul l-a reparat și a spus deschis cauza.
+Ce am făcut cu ea: Am aprobat prima opțiune și am lăsat a doua ca posibilitate viitoare (Q-102). Am confirmat mock-ul. Înainte de merge am întrebat dacă trec toate verificările CI, apoi am îmbinat PR #28.
+
+## 2026-12-01 · De ce se încarcă o pagină în aproximativ o secundă
+Unealta: Claude Code (prompt liber, curl).
+Ce am cerut (pe scurt): De ce durează o secundă până se încarcă o pagină.
+Ce am primit: Măsurători pe live (0,25 s pentru o cerere care nu face nimic, 0,5 s pentru verificarea contului) și cauzele probabile: serverul în regiunea implicită a Render, în SUA, OPcache neactivat în imaginea PHP și mai multe cereri pe pagină. Recomandarea: nicio schimbare înainte de pilot; după pilot, eventual OPcache; mutarea în Europa nu înainte de predare, pentru că ar cere recrearea serviciilor și mutarea datelor.
+Ce am făcut cu ea: Am lăsat aplicația cum era pentru pilot.
+
+## 2026-12-01 · Pilotul, copia de siguranță și rezultatele în BANK.md
+Unealta: Claude Code (prompt liber).
+Ce am cerut (pe scurt): Ce urmează după pilot, dacă e urgentă copia de siguranță și dacă comanda e sigură; apoi trecerea rezultatelor în documentele de predare.
+Ce am primit: Comanda `pg_dump`, din nou cu URL-ul citit ascuns. Când am întrebat dacă e sigură, asistentul a găsit o greșeală în propria comandă (URL-ul nu ajungea în Docker, deci copia ar fi eșuat) și a corectat-o; a explicat cum verific copia (linia de final, 27 de tabele). Rezultatele mele au intrat în BANK.md §2, SUBMISSION.md și README.
+Ce am făcut cu ea: Am rulat pilotul cu 10 candidați, am corectat și am publicat rezultatele, am făcut copia (164 KB, completă) și am dat datele pilotului: medie 7,26, mediană 7,10, note între 5 și 10, nicio problemă.
+
+## 2026-12-01 · Analiza itemilor din pilot
+Unealta: Claude Code (prompt liber).
+Ce am cerut (pe scurt): Dacă itemii semnalați de ecranul de analiză sunt relevanți; i-am trimis capturi de ecran.
+Ce am primit: Pentru fiecare întrebare semnalată, cheia verificată în `questions.yaml` (toate corecte) și atenționarea că o întrebare a fost văzută doar de 1–6 candidați, deci valorile pe item sunt mai sigure decât cele pe variantă. M6-DV-037 propusă ca întrebare slabă: răspunsuri la nivelul ghicitului, din cauza proprietății sumei folosite invers. M6-DV-007, marcată ușoară, n-a rezolvat-o nimeni. Itemii 4 și 6 au ieșit prea ușori. Concluzia: itemii adevărat/fals deosebesc greu candidații. Pentru fiecare, o acțiune propusă.
+Ce am făcut cu ea: Am fost de acord cu acțiunile (variante mai grele pentru itemii 4 și 6, reverificare la următorul examen); pentru M6-DV-007 am decis ulterior să păstrez dificultatea „ușor” și am dat data validării întrebărilor. Totul e în BANK.md §3.
+
+## 2026-12-01 · Conturile de test pentru evaluare
+Unealta: Claude Code (prompt liber).
+Ce am cerut (pe scurt): Cum îmi schimb parola de administrator, dacă sunt necesare conturi de test și cum primește examinatorul de test o bancă de întrebări.
+Ce am primit: Aplicația nu permite schimbarea propriei parole după prima autentificare, deci pentru parola de administrator e nevoie de un al doilea administrator. Conturile de test sunt necesare, dar separate de cele reale: contul examinatorului din pilot ar arăta numele celor 10 candidați. Parolele nu se scriu în fișiere din repo. Pentru bancă, o copie a `questions.yaml` cu codurile prefixate cu `T-`, salvată într-un folder ignorat de git și încercată întâi local.
+Ce am făcut cu ea: Am creat examinatorul de test și am încărcat copia pe live. Prima încercare a mers pe baza de date locală, pentru că uitasem `export`; asistentul a explicat de ce și că nu s-a schimbat nimic pe live.

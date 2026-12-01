@@ -2,6 +2,9 @@
 
 Web platform for administering online mathematics examinations across grade levels, featuring question pools, parameterized numerical questions, authoritative server timers, autosave resilience, manual grading workflows, and item psychometric analytics.
 
+- **Live:** https://exam-platform-web-ip0s.onrender.com (API: https://exam-platform-api-hwy2.onrender.com)
+- **Hand-in sheet:** [SUBMISSION.md](SUBMISSION.md) · **Question validation and pilot:** [BANK.md](BANK.md) · **API:** [docs/API.md](docs/API.md)
+
 ---
 
 ## 1. Project Overview & Client Context
@@ -19,22 +22,21 @@ As required by the project specifications ([catalog-de-proiecte-web.md](catalog-
 
 1. **Discipline & Question Pool Content:**
    - **Discipline:** Mathematics across grade levels, with 6th-Grade Mathematics (*Matematică - Clasa a VI-a*) as the initial reference pool.
-   - **Topics Covered:**
-     - *Algebra:* Mulțimi de numere naturale și întregi; rapoarte și proporții.
-     - *Geometry:* Unghiuri și triunghiuri.
+   - **Topic of the pilot pool:** *Divizibilitate* (divisibility), 60 questions in one pool, *Divizibilitate – clasa a VI-a*.
    - **Pool Size:** Minimum 60 real questions, each validated by at least 2 peers, and run in a live pilot test with at least 10 **Candidates**. The questions live in the database (seeded once, then edited in the app); `BANK.md` is the validation and pilot log (who validated each question, when, what they corrected, and the pilot results).
 2. **Scoring & Grading Model:**
    - **Total Points:** 100 points maximum (grades 1.0 to 10.0).
    - **Baseline:** 10 points *din oficiu* (minimum grade is 1.0; question scores cannot result in negative points).
    - **Subject 1 (30 points):** 6 questions $\times$ 5 points each. Fully auto-graded binary scoring (full points or 0; no partial credit).
-   - **Subject 2 (60 points):** 3–4 complex multi-step problems. Graded manually by the **Examiner** post-**Submission**, supporting partial points.
+   - **Subject 2 (60 points):** 3 multi-step problems of 20 points each (D-062). Graded manually by the **Examiner** post-**Submission**, supporting partial points.
    - **Negative Marking:** Strictly disallowed across all question types.
 3. **Timer Authoritativeness & Expiration Grace Period:**
    - **Server-Authoritative Clock:** Duration (e.g., 50 minutes) tracked strictly by the backend. Every **Attempt** gets the full duration from its own start; the Exam's closing time only stops new Attempts from starting (D-021).
    - **Expiration Grace Period:** **30 seconds** buffer allowing in-flight autosave/submission requests delayed by network latency before hard rejection.
-4. **Answer Matching (D-006, D-017):**
+4. **Answer Matching (D-006, D-064):**
    - **Exact Match (tolerance = 0):** Numerical answers require exact integer or exact terminating decimal matches; both `2,5` and `2.5` are accepted. A fraction must be in the form the **Examiner** expects.
    - **Text answers:** case, extra whitespace and diacritics are ignored; the **Examiner** can list several accepted answers.
+   - **Powers:** where a question's key allows it, a numeric answer may also be written as a product of powers (`2^3·3^2`), graded by its value (D-064).
 5. **Attempt Policy:**
    - **Configurable Attempts:** The **Examiner** can configure the allowed number of **Attempts** per **Exam** (supporting single or multiple attempts) along with score policy (e.g., highest score or latest score).
 
@@ -53,6 +55,19 @@ In accordance with [catalog-de-proiecte-web.md](catalog-de-proiecte-web.md#L48-L
 - **Automated Testing Suite:** Pest PHP for backend tests, Vitest for frontend unit/integration tests, and Playwright for E2E user flows and automated visual regression screenshots.
 - **Repository Layout:** Two-folder monorepo structure (`backend/` for Laravel 13, `frontend/` for React + Vite SPA, root `docker-compose.yml`).
 
+
+### Architecture
+
+```mermaid
+flowchart LR
+    B["Browser<br/>React + Vite SPA"] -- "HTTPS, JSON<br/>Sanctum bearer token" --> A["Laravel 13 API<br/>(Docker on Render)"]
+    S["Static site<br/>(Render)"] -. serves the SPA .-> B
+    A --> D[("PostgreSQL 16<br/>Render")]
+    A -- "Subject II photos" --> R[("Cloudflare R2<br/>object storage")]
+    C["cron-job.org<br/>every 5 min"] -- "POST /api/cron/seal-expired" --> A
+```
+
+The API is the only place that knows the time, the drawn values and the answer keys: the timer, the grace period, value drawing (seeded), grading and item analysis all run on the server. Expired Attempts are sealed when read and by the pinged job (D-044), so a closed browser still gets submitted. Locally, `docker compose up` runs the API and PostgreSQL; photos go to the local disk.
 
 ### Run locally
 
@@ -145,3 +160,14 @@ To prevent scope creep and maintain alignment with the client's needs, the follo
 - **Standalone Offline Mode:** Requires an active network connection (with autosave retry buffers for transient connection drops).
 - **Live In-Exam Chat:** No communication channels between candidates and examiners during an active exam attempt.
 - **Ordering Questions (Ordonare):** Excluded: the teacher does not use them (INTERVIEW.md, question 7; D-065).
+
+---
+
+## 8. What is done and what is not
+
+**Done and live:** accounts and roles (Candidate, Examiner, Administrator); classes with join codes; the question bank with Draft / Ready, pools, competences, parameterised values and a shared library; the exam builder with blueprints drawn from pools; the exam room with the server timer, grace period, autosave, resume after refresh or a lost connection and automatic sealing; Subject II photo uploads; Subject I auto-grading and Subject II grading on a barem; answer-key correction with re-grading; published results for Candidates; item analysis; Examiner and Administrator overviews. The 60 validated questions are loaded on live.
+
+**Not done:**
+- The ordering question type: the teacher does not use it (D-065).
+- Negative marking and partial credit on multiple choice: excluded by the client's scoring rules (D-005).
+- _Pilot results and the item analysis of the pilot: see BANK.md once the pilot has run._

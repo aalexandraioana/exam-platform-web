@@ -34,7 +34,9 @@
 
 ## Ce nu am terminat și de ce
 
-- _de completat la final (de ex. tipul „ordonare” nu există: profesoara nu îl folosește; la Subiectul I folosește răspuns scurt, completare, alegere multiplă și alegere duală (INTERVIEW.md, întrebarea 7; D-065); penalizarea la greșit și punctajul parțial la alegere multiplă sunt excluse prin D-005)._
+- Tipul de întrebare „ordonare” nu există: profesoara nu îl folosește; la Subiectul I folosește răspuns scurt, completare, alegere multiplă și alegere duală (INTERVIEW.md, întrebarea 7; D-065).
+- Punctarea nu se configurează per examen: e fixată după regulile profesoarei (10 puncte din oficiu, Subiectul I totul sau nimic, Subiectul II pe barem). Penalizarea la greșit și punctajul parțial la alegere multiplă sunt excluse (D-005), așa că nu există setări pentru ele sau pentru rotunjire.
+- Toleranța numerică absolută sau relativă nu e implementată: răspunsurile numerice se potrivesc exact (toleranță 0, D-006), cum cere precizia problemelor de clasa a VI-a; în schimb, se acceptă virgula sau punctul zecimal și, unde întrebarea permite, puterile (D-064).
 - Retragerea unei întrebări din biblioteca comună: publicarea e deocamdată definitivă; e dorită și rămâne pentru după predare (Q-101).
 - Modificarea manuală a punctajului de la Subiectul I pentru un singur candidat: Subiectul I rămâne corectat automat; o cheie greșită se corectează în bancă și recalculează toate încercările (D-046). Examinatorul vede toată lucrarea unui candidat, fără s-o poată modifica (DS-019); modificarea manuală rămâne o posibilitate viitoare (Q-102).
 

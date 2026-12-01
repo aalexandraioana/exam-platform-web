@@ -4,7 +4,8 @@
 - **Repo:** https://github.com/aalexandraioana/exam-platform-web
 - **Conturi de test** (separate de cele din pilot, cu o bancă proprie, copie a celei reale, coduri `T-M6-DV-…`):
   - Examinator: `demo.examiner@example.com` · parola: _de completat_
-  - Candidat: `demo.candidate@example.com` · parola: _de completat_
+  - Candidat pentru verificare (toate cele 3 încercări libere): `demo.candidate@example.com` · parola: _de completat_
+  - Al doilea Candidat, cu o încercare deja predată și corectată: `demo.candidate2@example.com` · parola: _de completat_
   - Un Candidat nou se poate înregistra pe site și intra în „Clasa de test” cu codul `APV-K2B`.
   - Examenul de test: „Evaluare Demo”, 5 minute, 3 încercări, deschis până pe 10.12.2026, 18:35.
 - **Rulare locală:** `docker compose up -d`, apoi frontend-ul cu `npm install && npm run dev` (vezi README, „Run locally”)
@@ -51,5 +52,5 @@
 3. **Pierderea conexiunii nu pierde nimic.** În DevTools → Network alege „Offline” și răspunde la un item: apare „Fără conexiune · 1 răspuns în așteptare”. Revino „Online”: răspunsul se trimite singur și apare „Salvat”.
 4. **Expirarea și grace-ul.** Lasă cele 5 minute să treacă: încercarea se predă singură, chiar cu browserul închis (job-ul care rulează la 5 minute). Un răspuns sosit după expirare plus 30 s e respins de server: `backend/tests/Feature/Attempts/SaveTest.php`, „accepts answers through the Grace Period and refuses them after it (D-004)”.
 5. **Alte valori la fiecare încercare.** Pornește a doua încercare: aceeași întrebare parametrizată are alte valori, iar răspunsul corect e calculat pe server din ele. Valorile se refac exact din seed, pentru contestații: `backend/tests/Feature/Attempts/StartTest.php`, „rebuilds exactly the stored snapshot from the seed, as a contest needs”.
-6. **Ce a văzut candidatul.** Intră ca `demo.examiner@example.com` → „Evaluare Demo” → Corectare → Pe candidat → „Vezi toată lucrarea”: fiecare item cu valorile extrase, răspunsul candidatului și răspunsul corect.
-7. **Analiza itemilor.** Tot acolo, „Analiza itemilor”: cu un singur candidat, ecranul spune că are nevoie de cel puțin 2 (cazul degenerat). Analiza pe datele reale din pilot, cu întrebarea slabă M6-DV-037, e în BANK.md §3.
+6. **Ce a văzut candidatul.** Intră ca `demo.examiner@example.com` → „Evaluare Demo” → Corectare → Pe candidat → „Vezi toată lucrarea” (încercarea lui `demo.candidate2@example.com` e deja acolo): fiecare item cu valorile extrase, răspunsul candidatului și răspunsul corect.
+7. **Analiza itemilor.** Tot acolo, „Analiza itemilor”: cu o singură încercare corectată, ecranul spune că are nevoie de cel puțin 2 (cazul degenerat, „un singur student”); după ce corectezi și încercarea de la pasul 1, apar valorile. Analiza pe datele reale din pilot, cu întrebarea slabă M6-DV-037, e în BANK.md §3.

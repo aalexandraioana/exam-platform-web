@@ -110,3 +110,9 @@ designs:
     status: implemented
     source: frontend/src/pages/ChangePasswordPage.tsx
     description: Forced new-password screen after sign-in while the password is temporary; two hidden fields, must differ from the temporary one; sign-out link (D-054)
+  - id: DS-019
+    name: examiner-attempt-view
+    kind: screen
+    status: implemented
+    source: frontend/src/pages/examiner/AttemptViewPage.tsx (+ candidate/resultItems.tsx, shared with DS-005)
+    description: The exam's Examiner sees a Candidate's whole handed-in Attempt read-only, opened from DS-009's Candidate view (C-007) - each item with its question code, the Candidate's answer, the correct answer in the shown order and the points; Subject II steps, photos, barem and comment, or "Necorectată" with a link to grade it; score so far; hidden names kept from grading; still-running, loading and error states (no Subject I override, Q-102)

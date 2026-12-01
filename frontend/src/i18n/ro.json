@@ -1028,5 +1028,30 @@
     "noClasses": "nicio clasă",
     "emptyTitle": "Încă nu există examene",
     "emptyText": "Examenele create de examinatori apar aici, de la ciornă până după închidere."
+  },
+  "attemptView": {
+    "back": "Înapoi la corectare",
+    "meta": "{{exam}} · Încercarea {{number}}",
+    "private": "Predat pe {{date}}, ora {{time}} · Doar tu vezi această pagină; candidatul vede rezultatul după ce îl publici.",
+    "publishedNote": "Predat pe {{date}}, ora {{time}} · Rezultatele sunt publicate: candidatul vede această lucrare.",
+    "scoreSoFar": "Punctaj până acum",
+    "score": "Punctaj",
+    "progress": "Subiectul II: {{graded}} din {{total}} probleme corectate",
+    "s1Note": "Subiectul I se corectează automat. Dacă un răspuns corect a fost notat greșit, corectează răspunsul corect al întrebării în banca de întrebări: se recalculează toate încercările, până la publicarea rezultatelor.",
+    "yours": "Răspunsul candidatului",
+    "yoursCorrect": "Răspunsul candidatului · corect",
+    "yoursWrong": "Răspunsul candidatului",
+    "written": "Rezolvarea candidatului",
+    "comment": "Comentariul tău.",
+    "photos": "Fotografiile candidatului ({{count}})",
+    "nothing": "Candidatul nu a scris nimic și nu a încărcat fotografii.",
+    "ungraded": "Necorectată",
+    "recheck": "De reverificat",
+    "gradeIt": "Corectează problema",
+    "open": "Candidatul lucrează încă",
+    "openText": "Lucrarea se poate vedea după ce candidatul o predă sau după ce expiră timpul.",
+    "loading": "Se încarcă lucrarea",
+    "loadFailed": "<strong>Nu am putut încărca lucrarea.</strong> Verifică conexiunea la internet și încearcă din nou.",
+    "seeAll": "Vezi toată lucrarea"
   }
 }

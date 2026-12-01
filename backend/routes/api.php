@@ -90,6 +90,7 @@ Route::middleware('auth:sanctum')->group(function () {
                 Route::get('/grading/items/{id}', [GradingController::class, 'show'])->whereNumber('id');
                 Route::put('/grading/items/{id}', [GradingController::class, 'grade'])->whereNumber('id');
                 Route::get('/grading/images/{id}', [GradingController::class, 'image'])->whereNumber('id');
+                Route::get('/exams/{id}/attempts/{attemptId}', [GradingController::class, 'attempt'])->whereNumber(['id', 'attemptId']);
 
                 // C-008 (docs/API.md → Item Analysis): difficulty, discrimination, distractors (P10).
                 Route::get('/exams/{id}/analysis', [ItemAnalysisController::class, 'show'])->whereNumber('id');

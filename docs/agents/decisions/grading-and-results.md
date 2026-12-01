@@ -6,7 +6,7 @@
 ## D-005 · Two-part assessment scoring architecture with zero negative marking
 - **Status:** approved
 - **Date:** 2026-11-18
-- **Confirmed:** 2026-11-26
+- **Confirmed:** 2026-12-01
 - **Rule:** The scoring engine enforces a two-part assessment model: 10 baseline points (din oficiu) + Subject 1 (30 pts, auto-graded, binary 0 or full points, no partial credit) + Subject 2 (60 pts, manual grading queue for the examiner with partial credit support). Negative marking is strictly disallowed across all question types.
 - **Why:** Directly models the 6th-grade mathematics examination structure validated during the client interview.
 - **Rejected:** Negative marking for incorrect answers; automated grading for Subject 2 proofs/multi-step reasoning.
@@ -25,7 +25,7 @@
 ## D-019 · Results and feedback released only on publication
 - **Status:** approved
 - **Date:** 2026-11-22
-- **Confirmed:** 2026-11-26
+- **Confirmed:** 2026-12-01
 - **Rule:** After full grading the Examiner publishes, in two channels: (1) one cohort note, visible to the whole cohort (D-015); (2) private per-problem partial points and comments on each Subject 2 answer. No score, Subject 1 included, is visible to a Candidate before publication; until then the Candidate sees "submitted, awaiting grading".
 - **Why:** Keeps D-010's classroom practice and closes the gap about the instantly auto-graded Subject 1 score.
 - **Rejected:** Showing the Subject 1 score at Submission; publishing grades piece by piece.
@@ -45,7 +45,7 @@
 ## D-046 · Subject I answer-key corrections recalculate until publication
 - **Status:** approved
 - **Date:** 2026-11-22
-- **Confirmed:** 2026-11-27
+- **Confirmed:** 2026-12-01
 - **Rule:** Correcting a Subject I answer key after Attempts were submitted recalculates that question's scores in every Attempt and logs the change. Once results are published, the answer key is locked. Same rule as barem edits (D-031).
 - **Why:** The catalog requires recalculation when the teacher corrects a question after the exam; locking at publication keeps published grades stable.
 - **Rejected:** Recalculating after publication; no recalculation.

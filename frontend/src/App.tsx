@@ -22,6 +22,7 @@ const ExamBuilderPage = lazy(() => import('./pages/examiner/ExamBuilderPage'))
 const ExamsPage = lazy(() => import('./pages/examiner/ExamsPage'))
 const ExaminerDashboardPage = lazy(() => import('./pages/examiner/ExaminerDashboardPage'))
 const GradingPage = lazy(() => import('./pages/examiner/GradingPage'))
+const AttemptViewPage = lazy(() => import('./pages/examiner/AttemptViewPage'))
 const ItemAnalysisPage = lazy(() => import('./pages/examiner/ItemAnalysisPage'))
 const QuestionBankPage = lazy(() => import('./pages/examiner/QuestionBankPage'))
 
@@ -64,6 +65,7 @@ export default function App() {
               <Route path="/examiner/exams" element={<ProtectedRoute role="examiner"><ExamsPage /></ProtectedRoute>} />
               <Route path="/examiner/exams/:id" element={<ProtectedRoute role="examiner"><ExamBuilderPage /></ProtectedRoute>} />
               <Route path="/examiner/exams/:id/grading" element={<ProtectedRoute role="examiner"><GradingPage /></ProtectedRoute>} />
+              <Route path="/examiner/exams/:id/attempts/:attemptId" element={<ProtectedRoute role="examiner"><AttemptViewPage /></ProtectedRoute>} />
               <Route path="/examiner/exams/:id/analysis" element={<ProtectedRoute role="examiner"><ItemAnalysisPage /></ProtectedRoute>} />
               <Route path="/admin" element={<ProtectedRoute role="administrator"><UsersPage /></ProtectedRoute>} />
               <Route path="/admin/exams" element={<ProtectedRoute role="administrator"><AdminExamsPage /></ProtectedRoute>} />

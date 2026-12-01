@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS-019 · Examiner view of an Attempt Mock</title>
+<link rel="stylesheet" href="shared/mock.css">
+<style>
+  .narrow { max-width: 880px; width: 100%; margin: 0 auto; }
+  .grade-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); }
+  .grade-big { font-family: var(--font-mono); font-size: 48px; line-height: 56px; font-weight: 700; color: var(--text-primary-accent); }
+  .scores { display: grid; grid-template-columns: auto auto; gap: var(--space-1) var(--space-6); }
+  .scores dd { margin: 0; text-align: right; font-family: var(--font-mono); }
+  .scores dt.total, .scores dd.total { border-top: 1px solid var(--border-subtle); padding-top: var(--space-1); font-weight: 600; }
+  .item { display: grid; gap: var(--space-3); }
+  .item-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .pts { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+  .pts.full { color: var(--status-success); }
+  .pts.zero { color: var(--status-error); }
+  .options { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .options li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+  .options li.mine { border-color: var(--border-strong); }
+  .options li.right { border-color: var(--status-success); background: var(--status-success-bg); }
+  .options li.wrong { border-color: var(--status-error); background: var(--status-error-bg); }
+  .options .tag-note { margin-left: auto; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+  .answer-row { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); }
+  .explain { border-left: 3px solid var(--border-focus); padding: var(--space-2) var(--space-4); background: var(--bg-surface-subtle); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+  .written { white-space: pre-line; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--bg-surface-subtle); }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3); }
+  .photo { aspect-ratio: 3 / 4; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: #fffdf8; display: grid; place-items: center; }
+  .barem { list-style: none; margin: 0; padding: 0; display: grid; }
+  .barem li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+  .comment { border: 1px solid var(--border-focus); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+  .status-pill { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .item h3, .item h4, .item p { margin: 0; }
+</style>
+</head>
+<body>
+<aside class="mock-controls" aria-label="Mock state switcher">
+  <span class="label">DS-019 · Toată lucrarea unui candidat (mock)</span>
+  <div class="row">
+    <div class="mock-group">
+      <button type="button" class="mock-btn active" data-theme-btn="light">Light</button>
+      <button type="button" class="mock-btn" data-theme-btn="dark">Dark (Espresso)</button>
+    </div>
+    <div class="mock-group">
+      <button type="button" class="mock-btn active" data-state-btn="s-view">Lucrarea</button>
+      <button type="button" class="mock-btn" data-state-btn="s-anon">Nume ascunse</button>
+      <button type="button" class="mock-btn" data-state-btn="s-open">Încă în lucru</button>
+      <button type="button" class="mock-btn" data-state-btn="s-loading">Se încarcă</button>
+      <button type="button" class="mock-btn" data-state-btn="s-error">Eroare</button>
+    </div>
+  </div>
+</aside>
+
+<header class="app-header">
+  <a href="#" class="brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Evaluare Digitală
+  </a>
+  <nav class="nav" aria-label="Navigare examinator">
+    <a href="#">Panou</a><a href="#">Bancă de întrebări</a><a href="#" aria-current="page">Examene</a><a href="#">Clase</a>
+  </nav>
+  <div class="header-tools">
+    <div class="lang" role="group" aria-label="Limba"><button aria-pressed="true" data-toggle>RO</button><button aria-pressed="false" data-toggle>EN</button></div>
+    <button class="btn btn-icon theme-btn" aria-label="Schimbă tema"><i data-icon="moon"></i></button>
+    <div class="avatar" aria-label="Maria Popa, examinator">MP</div>
+    <button class="btn btn-icon menu-btn" data-menu aria-label="Deschide meniul"><i data-icon="menu"></i></button>
+  </div>
+</header>
+
+<main class="page narrow">
+  <!-- Opened from DS-009 "Pe candidat": a "Vezi toată lucrarea" link next to the candidate's name in the pager. -->
+  <a href="#" class="link t-caption row" style="gap: var(--space-1);"><i data-icon="arrow-left" class="sm"></i>Înapoi la corectare</a>
+
+  <div class="stack" data-show="s-view s-anon">
+    <div class="stack-sm">
+      <h1 class="t-display text-wrap" data-show="s-view">Carla Moldovan</h1>
+      <h1 class="t-display text-wrap" data-show="s-anon">Candidat #11</h1>
+      <span class="secondary">Evaluare Unitatea 3: Rapoarte și proporții · Încercarea 1</span>
+      <span class="t-caption secondary">Predat pe 01.12.2026, ora 10:48 · Doar tu vezi această pagină; candidatul vede rezultatul după ce îl publici.</span>
+    </div>
+
+    <section class="card grade-card" aria-labelledby="sum-h">
+      <div class="stack-sm">
+        <h2 id="sum-h" class="t-h3 secondary">Punctaj până acum</h2>
+        <span class="t-caption secondary">Subiectul II: 2 din 3 probleme corectate</span>
+      </div>
+      <dl class="scores">
+        <dt>Subiectul I</dt><dd>20 / 30</dd>
+        <dt>Subiectul II</dt><dd>30 / 60</dd>
+        <dt>Din oficiu</dt><dd>10</dd>
+        <dt class="total">Total</dt><dd class="total">60 / 100</dd>
+      </dl>
+    </section>
+
+    <!-- SUBJECT I: read-only; correcting a key is done in the question bank (D-046) -->
+    <section class="stack" aria-labelledby="s1-h">
+      <h2 id="s1-h" class="t-h2">Subiectul I</h2>
+      <p class="t-caption secondary">Subiectul I se corectează automat. Dacă un răspuns corect a fost notat greșit, corectează răspunsul corect al întrebării în banca de întrebări: se recalculează toate încercările, până la publicarea rezultatelor.</p>
+
+      <article class="card item">
+        <div class="item-head"><h3 class="t-h3">Itemul 1 · <span class="t-caption secondary">M6-DV-003</span></h3><span class="pts full">5 / 5</span></div>
+        <p>Care dintre numerele de mai jos este divizibil cu <span class="t-math">9</span>?</p>
+        <ul class="options">
+          <li><span class="t-math">124</span></li>
+          <li class="right mine"><i data-icon="circle-check" class="sm" style="color: var(--status-success);"></i><span class="t-math">414</span><span class="tag-note">Răspunsul candidatului · corect</span></li>
+          <li><span class="t-math">512</span></li>
+          <li><span class="t-math">730</span></li>
+        </ul>
+      </article>
+
+      <article class="card item">
+        <div class="item-head"><h3 class="t-h3">Itemul 4 · <span class="t-caption secondary">M6-DV-045</span></h3><span class="pts zero">0 / 5</span></div>
+        <p>Cel mai mic multiplu comun al numerelor <span class="t-math">36</span> și <span class="t-math">48</span> este …</p>
+        <div class="answer-row">
+          <span class="secondary">Răspunsul candidatului</span><span class="row" style="gap: var(--space-2);"><i data-icon="x" class="sm" style="color: var(--status-error);"></i><span class="t-math">2^4·3^3</span></span>
+          <span class="secondary">Răspuns corect</span><span class="t-math">144</span>
+        </div>
+      </article>
+
+      <article class="card item">
+        <div class="item-head"><h3 class="t-h3">Itemul 5 · <span class="t-caption secondary">M6-DV-012</span></h3><span class="pts zero">0 / 5</span></div>
+        <p>Orice număr par este divizibil cu <span class="t-math">4</span>.</p>
+        <div class="answer-row">
+          <span class="secondary">Răspunsul candidatului</span><span class="secondary">Fără răspuns</span>
+          <span class="secondary">Răspuns corect</span><span>Fals</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- SUBJECT II: steps, photos, grade if given -->
+    <section class="stack" aria-labelledby="s2-h">
+      <h2 id="s2-h" class="t-h2">Subiectul II</h2>
+
+      <article class="card item">
+        <div class="item-head"><h3 class="t-h3">Problema 7 · <span class="t-caption secondary">M6-DV-051</span></h3><span class="pts">14 / 20</span></div>
+        <p>Arată că numărul <span class="t-math">n = 2^10 + 2^11 + 2^12</span> este divizibil cu <span class="t-math">7</span>.</p>
+        <h4 class="t-body-m">Rezolvarea candidatului</h4>
+        <p class="written">n = 2^10 · (1 + 2 + 4) = 2^10 · 7, deci 7 | n.</p>
+        <div class="photos" aria-label="Fotografiile candidatului (1)">
+          <div class="photo"><svg viewBox="0 0 120 160" width="90" aria-hidden="true"><g stroke="#555" stroke-width="2"><line x1="15" y1="40" x2="105" y2="40"/><line x1="15" y1="65" x2="80" y2="65"/><line x1="15" y1="90" x2="105" y2="90"/></g></svg></div>
+        </div>
+        <h4 class="t-body-m">Barem</h4>
+        <ul class="barem">
+          <li><span>1 · Factor comun 2^10</span><span class="t-math">8 / 8</span></li>
+          <li><span>2 · 1 + 2 + 4 = 7</span><span class="t-math">6 / 6</span></li>
+          <li><span>3 · Concluzia, cu justificare</span><span class="t-math">0 / 6</span></li>
+        </ul>
+        <div class="comment"><strong>Comentariul tău.</strong> Lipsește justificarea concluziei.</div>
+      </article>
+
+      <article class="card item">
+        <div class="item-head"><h3 class="t-h3">Problema 9 · <span class="t-caption secondary">M6-DV-058</span></h3><span class="t-caption secondary">Necorectată</span></div>
+        <p>Determină numerele naturale <span class="t-math">n</span> pentru care <span class="t-math">n + 3</span> divide <span class="t-math">2n + 11</span>.</p>
+        <h4 class="t-body-m">Rezolvarea candidatului</h4>
+        <p class="written">n + 3 | 2n + 6, deci n + 3 | 5 …</p>
+        <a href="#" class="link">Corectează problema</a>
+      </article>
+    </section>
+  </div>
+
+  <!-- 409 attempt_open: the Attempt is still running -->
+  <div class="empty" data-show="s-open">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="muted" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <h1 class="t-h2">Candidatul lucrează încă</h1>
+    <p class="secondary" style="max-width: 480px;">Lucrarea se poate vedea după ce candidatul o predă sau după ce expiră timpul.</p>
+    <a href="#" class="btn">Înapoi la corectare</a>
+  </div>
+
+  <div class="stack" data-show="s-loading" aria-busy="true" aria-label="Se încarcă lucrarea">
+    <div class="skeleton" style="width: 60%; height: 40px;"></div>
+    <div class="card stack"><div class="skeleton" style="width: 30%;"></div><div class="skeleton"></div><div class="skeleton" style="width: 80%;"></div></div>
+  </div>
+
+  <div class="alert error" role="alert" data-show="s-error">
+    <i data-icon="wifi-off"></i>
+    <div class="row between" style="flex: 1;"><span><strong>Nu am putut încărca lucrarea.</strong> Verifică conexiunea la internet și încearcă din nou.</span><button class="btn">Încearcă din nou</button></div>
+  </div>
+</main>
+<script src="shared/mock.js"></script>
+</body>
+</html>

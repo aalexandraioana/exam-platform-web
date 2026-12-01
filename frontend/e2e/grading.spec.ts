@@ -120,3 +120,62 @@ for (const theme of ['light', 'dark'] as const) {
     }
   }
 }
+
+// DS-019 screenshots with the mock's sample data, compared by eye with docs/design/mocks/DS-019.html.
+const attemptView = {
+  exam: { id: 4, title: 'Evaluare Unitatea 3: Rapoarte și proporții', results_published_at: null },
+  candidate: { name: 'Carla Moldovan', number: 11 },
+  attempt: {
+    id: 103, attempt_number: 1, submitted_at: '2026-12-01T08:48:00Z', auto_submitted: false, subject_1_score: 20, subject_2_score: 30, total_score: 60, grade: 6, counted: false,
+    items: [
+      { position: 1, section: 'subject_1', type: 'single_choice', points: 5, statement: 'Care dintre numerele de mai jos este divizibil cu 9?', options: ['124', '414', '512', '730'],
+        answer: 2, awarded_points: 5, correct: 2, explanation: null, question_code: 'M6-DV-003', attempt_item_id: 301 },
+      { position: 4, section: 'subject_1', type: 'short_answer', points: 5, statement: 'Cel mai mic multiplu comun al numerelor 36 și 48 este …', options: [],
+        answer: '2^4·3^3', awarded_points: 0, correct: '144', explanation: null, question_code: 'M6-DV-045', attempt_item_id: 304 },
+      { position: 5, section: 'subject_1', type: 'dual_choice', points: 5, statement: 'Orice număr par este divizibil cu 4.', options: [],
+        answer: null, awarded_points: 0, correct: false, explanation: null, question_code: 'M6-DV-012', attempt_item_id: 305 },
+      { position: 7, section: 'subject_2', type: 'structured_problem', points: 20, statement: 'Arată că numărul n = 2^10 + 2^11 + 2^12 este divizibil cu 7.', options: [],
+        answer: 'n = 2^10 · (1 + 2 + 4) = 2^10 · 7, deci 7 | n.', awarded_points: 14, images: [{ id: 1, position: 1, name: 'pagina-1.jpg', size: 1000 }], adjustment: null,
+        comment: 'Lipsește justificarea concluziei.', uses_barem: true, question_code: 'M6-DV-051', attempt_item_id: 307, status: 'graded',
+        barem: [{ description: 'Factor comun 2^10', points: 8, earned: 8 }, { description: '1 + 2 + 4 = 7', points: 6, earned: 6 }, { description: 'Concluzia, cu justificare', points: 6, earned: 0 }] },
+      { position: 9, section: 'subject_2', type: 'structured_problem', points: 20, statement: 'Determină numerele naturale n pentru care n + 3 divide 2n + 11.', options: [],
+        answer: 'n + 3 | 2n + 6, deci n + 3 | 5 …', awarded_points: 0, images: [], adjustment: null, comment: null, uses_barem: false, barem: [],
+        question_code: 'M6-DV-058', attempt_item_id: 309, status: 'to_grade' },
+    ],
+  },
+}
+
+const viewStates = [
+  { name: '', status: 200, state: null, ready: (p: Page) => expect(p.getByRole('heading', { level: 1, name: 'Carla Moldovan' })).toBeVisible() },
+  { name: 'anon', status: 200, state: { hideNames: true }, ready: (p: Page) => expect(p.getByRole('heading', { level: 1, name: 'Candidat #11' })).toBeVisible() },
+  { name: 'open', status: 409, state: null, ready: (p: Page) => expect(p.getByRole('heading', { name: 'Candidatul lucrează încă' })).toBeVisible() },
+]
+
+for (const theme of ['light', 'dark'] as const) {
+  for (const width of [1440, 320]) {
+    for (const s of viewStates) {
+      test(`DS-019 ${s.name || 'attempt'}, ${theme} at ${width} px`, async ({ page }) => {
+        await page.route('http://localhost:8000/api/**', (route) => {
+          const path = new URL(route.request().url()).pathname.replace(/^\/api/, '')
+          const image = path.match(/\/grading\/images\/(\d+)$/)
+          if (image) return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: photo(Number(image[1])) })
+          const [status, body] = path === '/user' ? [200, { user: { ...userWith('examiner'), name: 'Maria Popa' } }]
+            : s.status === 409 ? [409, { code: 'attempt_open', message: 'x' }] : [200, attemptView]
+          return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+        })
+        await page.addInitScript(([t, state]) => {
+          localStorage.setItem('auth_token', '1|e2e')
+          localStorage.setItem('theme', t as string)
+          // React Router keeps navigation state under `usr` in the history entry; the e2e build has no DOM types.
+          if (state) (globalThis as unknown as { history: { replaceState: (data: unknown, unused: string) => void } }).history.replaceState({ usr: state, key: 'e2e', idx: 0 }, '')
+        }, [theme, s.state] as const)
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto('/examiner/exams/4/attempts/103')
+        await s.ready(page)
+        const suffix = width === 320 ? '.320' : ''
+        const name = s.name ? `.${s.name}` : ''
+        await page.screenshot({ path: screenshotPath(`DS-019${name}.${theme}${suffix}.png`), fullPage: true })
+      })
+    }
+  }
+}

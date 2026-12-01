@@ -76,6 +76,7 @@
 - Q-090 · Does the question editor say how many Attempts were re-graded after a key correction? · _answered_
 - Q-091 · Should correcting the formula of a drawn question with generated values recompute each Attempt's expected answer and re-grade? · _investigating_
 - Q-092 · Can a drawn question's type or Subject change? · _answered_
+- Q-102 · Can the Examiner change one Candidate's Subject I score by hand?
 
 ### [Item analysis](questions/item-analysis.md)
 - Q-031 · Which thresholds flag an item as weak, and how are partial-credit items measured? · _answered_

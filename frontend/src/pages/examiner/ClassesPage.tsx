@@ -271,7 +271,7 @@ function RequestsCard({ requests, onDecide }: { requests: JoinRequest[]; onDecid
       </h2>
       <ul className="grid">
         {requests.map((request) => (
-          <li key={request.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle py-3">
+          <li key={request.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle py-3 last:border-b-0">
             <span className="grid">
               <span className="font-medium">{request.candidate.name}</span>
               <span className="text-caption text-secondary [overflow-wrap:anywhere]">

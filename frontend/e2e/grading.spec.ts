@@ -166,7 +166,8 @@ for (const theme of ['light', 'dark'] as const) {
         await page.addInitScript(([t, state]) => {
           localStorage.setItem('auth_token', '1|e2e')
           localStorage.setItem('theme', t as string)
-          if (state) history.replaceState({ usr: state, key: 'e2e', idx: 0 }, '')
+          // React Router keeps navigation state under `usr` in the history entry; the e2e build has no DOM types.
+          if (state) (globalThis as unknown as { history: { replaceState: (data: unknown, unused: string) => void } }).history.replaceState({ usr: state, key: 'e2e', idx: 0 }, '')
         }, [theme, s.state] as const)
         await page.setViewportSize({ width, height: 900 })
         await page.goto('/examiner/exams/4/attempts/103')

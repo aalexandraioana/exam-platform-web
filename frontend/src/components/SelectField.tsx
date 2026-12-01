@@ -15,7 +15,7 @@ interface SelectFieldProps extends SelectHTMLAttributes<HTMLSelectElement> {
 export default function SelectField({ id, label, error, help, className = '', children, ...props }: SelectFieldProps) {
   const describedBy = [error && `${id}-error`, help && `${id}-help`].filter(Boolean).join(' ') || undefined
   return (
-    <div className="grid gap-1">
+    <div className="grid content-start gap-1">
       <label htmlFor={id} className="font-medium">
         {label}
       </label>

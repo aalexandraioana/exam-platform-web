@@ -107,3 +107,18 @@ for (const theme of ['light', 'dark'] as const) {
     }
   }
 }
+
+// A help line under one field of a pair makes the row taller; the other field's control keeps its own height.
+test('the Subject select keeps its height beside the Points help line', async ({ page }) => {
+  await mockExams(page, exam)
+  await page.addInitScript(() => localStorage.setItem('auth_token', '1|e2e'))
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/examiner/exams/4')
+  await page.getByRole('button', { name: 'Editează itemul 8' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('La Subiectul II, fiecare problemă are 20 de puncte.')).toBeVisible()
+  const select = await dialog.getByLabel('Subiect', { exact: true }).boundingBox()
+  const input = await dialog.getByLabel('Puncte', { exact: true }).boundingBox()
+  expect(select!.height).toBe(input!.height)
+  expect(select!.y).toBe(input!.y)
+})

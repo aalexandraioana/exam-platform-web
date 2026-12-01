@@ -22,7 +22,7 @@ export default function TextField({ id, label, error, help, labelAside, trailing
     </label>
   )
   return (
-    <div className="grid gap-1">
+    <div className="grid content-start gap-1">
       {labelAside ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           {labelElement}

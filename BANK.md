@@ -87,14 +87,15 @@ analiza itemilor.
 
 | Câmp | Valoare |
 |---|---|
-| Data | _2026-11-30_ |
+| Data | 2026-12-01 |
 | URL | https://exam-platform-web-ip0s.onrender.com |
-| Examen (titlu) | |
-| Număr de candidați | |
-| Durată | |
-| Încercări finalizate / predate automat | |
-| Media / mediana (nota 1–10) | |
-| Probleme apărute în timpul pilotului | |
+| Examen (titlu) | _de completat_ |
+| Număr de candidați | 10 |
+| Durată | _de completat_ |
+| Încercări finalizate / predate automat | _de completat_ |
+| Media / mediana (nota 1–10) | 7,26 / 7,10 |
+| Nota minimă / maximă | 5 / 10 |
+| Probleme apărute în timpul pilotului | Niciuna. Întrebările parametrizate au funcționat, iar candidații nu au avut probleme cu ecranul de examen și cu predarea lucrării. Lucrările au fost corectate și rezultatele publicate în aceeași zi. |
 
 ## 3. Analiza itemilor din pilot
 

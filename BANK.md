@@ -103,8 +103,26 @@ Pragurile sunt cele din D-047: item slab dacă p < 0,20 sau p > 0,90, sau discri
 discriminarea negativă e semnalată separat; distractor nefolosit sub 5%. Valorile vin din ecranul
 de analiză a itemilor (DS-010).
 
-| Cod | Item | p (dificultate) | Discriminare | Distractori nefolosiți | Semnalat? | Ce am făcut cu el |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+Fiecare candidat primește variante extrase din pool, așa că în pilot o întrebare a fost văzută de
+1–6 candidați, iar un item (poziția din examen) de toți cei 10. Valorile pe item sunt deci mai sigure
+decât cele pe variantă; variantele cu 1–3 candidați sunt doar indicii. La fiecare întrebare
+semnalată am verificat cheia în `questions.yaml`: toate sunt corecte, deci nicio semnalare nu vine
+dintr-o cheie greșită.
 
-**Cel puțin o întrebare slabă identificată** (Definition of Done): _codul și motivul_.
+| Cod | Item | Candidați | p (dificultate) | Discriminare | Distractori nefolosiți | Semnalat? | Ce am făcut cu el |
+|---|---|---|---|---|---|---|---|
+| M6-DV-037 | 3 (Subiectul I, C3) | 6 | 0,50 | −0,12 | — | discriminare negativă | Cheia e corectă (fals: b = 1, c = 2). Jumătate au răspuns „adevărat”: proprietatea sumei folosită invers. Rămâne în bancă; proprietatea se discută la clasă; de luat în calcul trecerea la alegere unică, ca ghicitul să ajute mai puțin. |
+| M6-DV-034 / 035 / 037 | 3 (Subiectul I, C3) | 10 | 0,60 | 0,08 | — | discriminare slabă | Itemul e tras în jos de M6-DV-037. Adevărat/fals: 50% șanse prin ghicit. Se reverifică la următorul examen înainte de vreo schimbare. |
+| M6-DV-007 | Subiectul I, C1 | 3 | 0,00 | date insuficiente | — | prea dificil | Cheia e corectă (12 are 6 divizori). Răspunsurile greșite (4, 5, 8) arată că 1 și 12 nu au fost numărați ca divizori. Marcată „ușor”, dar n-a rezolvat-o nimeni: dificultatea trece la „mediu”. |
+| M6-DV-039 / 040 / 043 | 2 (Subiectul I, C2) | 10 | 0,80 | −0,29 | — | discriminare negativă | Cheile sunt corecte. Adevărat/fals: ghicit plus două greșeli ale unor candidați buni (o dată la 040, o dată la 043). Se reverifică la următorul examen înainte de vreo schimbare. |
+| variantele itemilor 4 și 6 | 4 și 6 (Subiectul I, C4) | 10 | 1,00 | date insuficiente (toți corect) | — | prea ușor | Criteriile de divizibilitate sunt stăpânite, dar itemii nu deosebesc candidații. Pentru următorul examen se adaugă variante mai grele (de exemplu criteriile cu 4 sau 6 pe numere mari). |
+| M6-DV-017 | Subiectul I, C1 | 3 | 0,67 | −0,14 | „3” și „5” | discriminare negativă | Cheia e corectă (11, 13, 17, 19). Eșantion prea mic ca să tragem o concluzie: se urmărește la următorul examen. |
+
+**Cel puțin o întrebare slabă identificată** (Definition of Done): **M6-DV-037**. Răspunsurile au
+fost la nivelul ghicitului (3 din 6 au ales „adevărat”), iar candidații mai buni au greșit-o mai
+des; cauza e o neînțelegere precisă, proprietatea sumei folosită invers, nu o cheie greșită. A doua:
+**M6-DV-007**, marcată ușoară, n-a rezolvat-o niciun candidat din 3.
+
+**Concluzie:** cei trei itemi semnalați din Subiectul I cu discriminare slabă sau negativă (2 și 3)
+sunt adevărat/fals; la acest tip, ghicitul face ca itemul să deosebească greu candidații buni de cei
+slabi.

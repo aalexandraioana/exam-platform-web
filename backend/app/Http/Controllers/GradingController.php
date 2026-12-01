@@ -8,6 +8,7 @@ use App\Http\Requests\Grading\GradeRequest;
 use App\Http\Requests\Grading\PublishResultsRequest;
 use App\Http\Resources\ExamResource;
 use App\Http\Resources\QuestionResource;
+use App\Http\Resources\ResultsResource;
 use App\Models\Answer;
 use App\Models\AnswerBaremScore;
 use App\Models\AnswerImage;
@@ -94,6 +95,24 @@ class GradingController extends Controller
                 'recheck' => $statuses['recheck'] ?? 0,
             ],
             'publish' => ['ready' => ! $missing, 'missing' => $missing, ...CountedAttempts::stats(CountedAttempts::of($exam))],
+        ]);
+    }
+
+    /** C-007 (DS-019): a whole handed-in Attempt, read-only, before or after publication. */
+    public function attempt(Request $request, int $id, int $attemptId): JsonResponse
+    {
+        $exam = ExamController::find($request, $id);
+        $attempt = $exam->attempts()->with('candidate')->findOrFail($attemptId);
+        if (! in_array($attempt->status, [AttemptStatus::Submitted, AttemptStatus::Graded], true)) {
+            return response()->json(['code' => 'attempt_open', 'message' => 'The Attempt is still running.'], 409);
+        }
+        // The same number the grading list shows when names are hidden.
+        $number = $this->submitted($exam)->where('id', '<=', $attempt->id)->count();
+
+        return response()->json([
+            'exam' => ['id' => $exam->id, 'title' => $exam->title, 'results_published_at' => $exam->results_published_at?->toIso8601String()],
+            'candidate' => ['name' => $attempt->candidate->name, 'number' => $number],
+            'attempt' => ResultsResource::attempt($attempt, false, true),
         ]);
     }
 

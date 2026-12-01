@@ -56,18 +56,31 @@ final class ResultsResource
                 'results_published_at' => $exam->results_published_at->toIso8601String(),
                 'cohort_note' => $exam->cohort_note,
             ],
-            'attempts' => $attempts->map(fn (Attempt $attempt) => [
-                'id' => $attempt->id,
-                'attempt_number' => $attempt->attempt_number,
-                'submitted_at' => $attempt->submitted_at?->toIso8601String(),
-                'auto_submitted' => $attempt->auto_submitted,
-                'subject_1_score' => QuestionResource::number($attempt->subject_1_score),
-                'subject_2_score' => QuestionResource::number($attempt->subject_2_score),
-                'total_score' => QuestionResource::number($attempt->total_score),
-                'grade' => self::grade($attempt),
-                'counted' => $counted?->is($attempt) ?? false,
-                'items' => $attempt->items->sortBy('position')->values()->map(fn (AttemptItem $item) => self::item($item))->all(),
-            ])->values()->all(),
+            'attempts' => $attempts->map(fn (Attempt $attempt) => self::attempt($attempt, $counted?->is($attempt) ?? false))->values()->all(),
+        ];
+    }
+
+    /**
+     * One Attempt with its items. C-007 (DS-019): the exam's Examiner gets the same items plus each
+     * question's code and Attempt Item id; the Candidate's results (C-006) never carry them.
+     */
+    public static function attempt(Attempt $attempt, bool $counted, bool $forExaminer = false): array
+    {
+        $attempt->loadMissing(['items.answer.images', 'items.answer.baremScores', 'items.question.baremSteps']);
+
+        return [
+            'id' => $attempt->id,
+            'attempt_number' => $attempt->attempt_number,
+            'submitted_at' => $attempt->submitted_at?->toIso8601String(),
+            'auto_submitted' => $attempt->auto_submitted,
+            'subject_1_score' => QuestionResource::number($attempt->subject_1_score),
+            'subject_2_score' => QuestionResource::number($attempt->subject_2_score),
+            'total_score' => QuestionResource::number($attempt->total_score),
+            'grade' => self::grade($attempt),
+            'counted' => $counted,
+            'items' => $attempt->items->sortBy('position')->values()->map(fn (AttemptItem $item) => $forExaminer
+                ? [...self::item($item), 'question_code' => $item->question?->code, 'attempt_item_id' => $item->id]
+                : self::item($item))->all(),
         ];
     }
 

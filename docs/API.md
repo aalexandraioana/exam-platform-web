@@ -378,6 +378,27 @@ undone; afterwards the barem and answer key of the exam's questions are locked (
 ### GET /api/grading/images/{imageId}
 A Subject II photo of an answer in one of the Examiner's exams, streamed with its type.
 
+### GET /api/exams/{id}/attempts/{attemptId}
+
+DS-019 (C-007): a whole handed-in Attempt, read-only, for the exam's Examiner, before or after the
+results are published. Nothing can be changed here: Subject I stays auto-graded (D-005) and is
+fixed by correcting the answer key (D-046).
+
+```json
+{
+  "exam": { "id": 4, "title": "Evaluare Unitatea 3", "results_published_at": null },
+  "candidate": { "name": "Carla Moldovan", "number": 11 },
+  "attempt": { "id": 31, "attempt_number": 1, "submitted_at": "2026-12-01T08:48:00+00:00", "auto_submitted": false,
+    "subject_1_score": 20, "subject_2_score": 30, "total_score": 60, "grade": 6, "counted": false,
+    "items": [ { "position": 1, "section": "subject_1", "...": "as in the Candidate's results", "question_code": "M6-DV-003", "attempt_item_id": 501 } ] }
+}
+```
+
+Items have the shape of the Candidate's results (C-006), plus `question_code` and `attempt_item_id`
+(the id `/api/grading/items/{id}` takes). `candidate.number` is the number the grading list shows
+when names are hidden. 404 for another Examiner's exam or an Attempt of another exam;
+409 `attempt_open` while the Attempt is running.
+
 ## Item Analysis (Examiner)
 
 C-008 (P10). Difficulty, discrimination and distractors of one of the Examiner's exams (D-047), from

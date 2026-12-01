@@ -271,7 +271,7 @@ function RequestsCard({ requests, onDecide }: { requests: JoinRequest[]; onDecid
       </h2>
       <ul className="grid">
         {requests.map((request) => (
-          <li key={request.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle py-3">
+          <li key={request.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle py-3 last:border-b-0">
             <span className="grid">
               <span className="font-medium">{request.candidate.name}</span>
               <span className="text-caption text-secondary [overflow-wrap:anywhere]">
@@ -307,7 +307,7 @@ function Roster({ candidates }: { candidates: ClassCandidate[] }) {
     ? candidates.filter((c) => c.name.toLowerCase().includes(needle) || c.email.toLowerCase().includes(needle))
     : candidates
   const date = new Intl.DateTimeFormat(i18n.resolvedLanguage === 'en' ? 'en-GB' : 'ro-RO', { day: '2-digit', month: '2-digit', year: 'numeric' })
-  const cell = 'border-b border-subtle px-4 py-3 align-top'
+  const cell = 'border-b border-subtle px-4 py-3 align-top group-last:border-b-0'
   const head = 'border-b border-subtle bg-surface-subtle px-4 py-3 text-left text-caption font-semibold text-secondary'
 
   return (
@@ -341,7 +341,7 @@ function Roster({ candidates }: { candidates: ClassCandidate[] }) {
             </thead>
             <tbody>
               {shown.map((candidate) => (
-                <tr key={candidate.id}>
+                <tr key={candidate.id} className="group">
                   <td className={`${cell} [overflow-wrap:anywhere]`}>{candidate.name}</td>
                   <td className={`${cell} hidden [overflow-wrap:anywhere] tablet:table-cell`}>{candidate.email}</td>
                   <td className={`${cell} hidden tablet:table-cell`}>{date.format(new Date(candidate.joined_at))}</td>

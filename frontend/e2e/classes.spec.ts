@@ -67,3 +67,23 @@ for (const theme of ['light', 'dark'] as const) {
     })
   }
 }
+
+test('the roster draws no line under its last row, so nothing sticks out past the card\'s rounded corners', async ({ page }) => {
+  await mockClassesApi(page, classes)
+  await page.addInitScript(() => localStorage.setItem('auth_token', '1|e2e'))
+  await page.goto('/examiner/classes')
+  const rows = page.getByRole('region', { name: /Candidați/ }).locator('tbody tr')
+  await expect(rows).toHaveCount(3)
+  await expect(rows.first().locator('td').first()).toHaveCSS('border-bottom-width', '1px')
+  await expect(rows.last().locator('td').first()).toHaveCSS('border-bottom-width', '0px')
+})
+
+test('the join requests draw no line under the last one, before the card\'s edge', async ({ page }) => {
+  await mockClassesApi(page, classes)
+  await page.addInitScript(() => localStorage.setItem('auth_token', '1|e2e'))
+  await page.goto('/examiner/classes')
+  const requests = page.getByRole('region', { name: /Cereri în așteptare/ }).getByRole('listitem')
+  await expect(requests).toHaveCount(3)
+  await expect(requests.first()).toHaveCSS('border-bottom-width', '1px')
+  await expect(requests.last()).toHaveCSS('border-bottom-width', '0px')
+})

@@ -2,7 +2,11 @@
 
 - **Live URL:** https://exam-platform-web-ip0s.onrender.com (API: https://exam-platform-api-hwy2.onrender.com)
 - **Repo:** https://github.com/aalexandraioana/exam-platform-web
-- **Conturi de test:** _de completat (un Examinator și un Candidat de test pe live)_
+- **Conturi de test** (separate de cele din pilot, cu o bancă proprie, copie a celei reale, coduri `T-M6-DV-…`):
+  - Examinator: `demo.examiner@example.com` · parola: _de completat_
+  - Candidat: `demo.candidate@example.com` · parola: _de completat_
+  - Un Candidat nou se poate înregistra pe site și intra în „Clasa de test” cu codul `APV-K2B`.
+  - Examenul de test: „Evaluare Demo”, 5 minute, 3 încercări, deschis până pe 10.12.2026, 18:35.
 - **Rulare locală:** `docker compose up -d`, apoi frontend-ul cu `npm install && npm run dev` (vezi README, „Run locally”)
 - **Comenzi de teste:** `docker compose exec api ./vendor/bin/pest` (backend) · `npm run test` (frontend, Vitest) · `npx playwright test` (e2e și capturi de ecran) · `python3 docs/agents/tools/ledger-lint.py`
 - **Client real:** profesoară de matematică de gimnaziu (INTERVIEW.md); validatori: S.F. (profesor) și E.S. (elevă, clasa a VI-a) (BANK.md)
@@ -42,4 +46,10 @@
 
 ## Cum verifici twist-ul în 2 minute
 
-_de completat după pilot, cu contul de test (pornire examen, refresh în mijlocul lui, alte valori la a doua încercare, analiza itemilor din pilot)._
+1. **Cronometrul e pe server.** Intră ca `demo.candidate@example.com` și pornește „Evaluare Demo”. Notează valorile dintr-o întrebare parametrizată și timpul rămas.
+2. **Refresh-ul și tab-ul închis nu pierd nimic.** Răspunde la doi itemi, apasă F5, apoi închide tab-ul și deschide examenul din nou: răspunsurile sunt acolo, iar cronometrul a continuat, nu a repornit.
+3. **Pierderea conexiunii nu pierde nimic.** În DevTools → Network alege „Offline” și răspunde la un item: apare „Fără conexiune · 1 răspuns în așteptare”. Revino „Online”: răspunsul se trimite singur și apare „Salvat”.
+4. **Expirarea și grace-ul.** Lasă cele 5 minute să treacă: încercarea se predă singură, chiar cu browserul închis (job-ul care rulează la 5 minute). Un răspuns sosit după expirare plus 30 s e respins de server: `backend/tests/Feature/Attempts/SaveTest.php`, „accepts answers through the Grace Period and refuses them after it (D-004)”.
+5. **Alte valori la fiecare încercare.** Pornește a doua încercare: aceeași întrebare parametrizată are alte valori, iar răspunsul corect e calculat pe server din ele. Valorile se refac exact din seed, pentru contestații: `backend/tests/Feature/Attempts/StartTest.php`, „rebuilds exactly the stored snapshot from the seed, as a contest needs”.
+6. **Ce a văzut candidatul.** Intră ca `demo.examiner@example.com` → „Evaluare Demo” → Corectare → Pe candidat → „Vezi toată lucrarea”: fiecare item cu valorile extrase, răspunsul candidatului și răspunsul corect.
+7. **Analiza itemilor.** Tot acolo, „Analiza itemilor”: cu un singur candidat, ecranul spune că are nevoie de cel puțin 2 (cazul degenerat). Analiza pe datele reale din pilot, cu întrebarea slabă M6-DV-037, e în BANK.md §3.

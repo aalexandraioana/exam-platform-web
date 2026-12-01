@@ -2,7 +2,7 @@ import type { ReactNode, SelectHTMLAttributes } from 'react'
 import { focusRing } from './styles'
 
 /** The select's look, for selects without a label row (e.g. filters). PATTERN-002. */
-export const selectClass = `select-native min-h-hit w-full rounded-md border border-input bg-surface px-3 py-2 text-primary hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`
+export const selectClass = `select-native min-h-hit w-full truncate rounded-md border border-input bg-surface pl-3 py-2 text-primary hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`
 
 interface SelectFieldProps extends SelectHTMLAttributes<HTMLSelectElement> {
   id: string

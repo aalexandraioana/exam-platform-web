@@ -20,7 +20,7 @@
 
 | Item DoD | Status | Dovadă |
 |---|---|---|
-| Banca reală e pe live | OK | `questions.yaml` (60 de întrebări, M6-DV-001…061), încărcate pe live pe 2026-12-01 (60 Ready, 0 Draft) cu `app:load-questions` (`backend/tests/Feature/Console/LoadQuestionsTest.php`); validare 60/60 în BANK.md §1 |
+| Banca reală e pe live | OK | `questions.yaml` (60 de întrebări, M6-DV-001…061, fără 006), încărcate pe live pe 2026-12-01 (60 Ready, 0 Draft) cu `app:load-questions` (`backend/tests/Feature/Console/LoadQuestionsTest.php`); validare 60/60 în BANK.md §1 |
 | Testul pilot cu minim 10 colegi a rulat, rezultatele în BANK.md | OK | 10 candidați pe URL-ul live, pe 2026-12-01: media 7,26, mediana 7,10, note între 5 și 10; corectat și publicat în aceeași zi; BANK.md §2 |
 | Refresh-ul și pierderea conexiunii nu pierd răspunsuri (test) | OK | `frontend/e2e/exam-resilience.spec.ts`: „refreshing mid-exam loses nothing…”, „closing the tab and opening the exam again loses nothing”, „losing the connection loses nothing…”; `backend/tests/Feature/Attempts/SaveTest.php`: „loses nothing on a refresh…”, „keeps the highest version: repeated and late saves change nothing” |
 | Întrebările parametrizate dau valori diferite și corecte per încercare (teste cu seed) | OK | `backend/tests/Unit/Math/ValueDrawerTest.php`: „gives the same values, statement and answer for the same seed”, „varies between seeds, stays in range…”; `backend/tests/Feature/Attempts/StartTest.php`: „rebuilds exactly the stored snapshot from the seed, as a contest needs”, „computes the drawn answer from the drawn values…”; D-006 |

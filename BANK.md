@@ -123,6 +123,6 @@ fost la nivelul ghicitului (3 din 6 au ales „adevărat”), iar candidații ma
 des; cauza e o neînțelegere precisă, proprietatea sumei folosită invers, nu o cheie greșită. A doua:
 **M6-DV-007**, marcată ușoară, n-a rezolvat-o niciun candidat din 3.
 
-**Concluzie:** cei trei itemi semnalați din Subiectul I cu discriminare slabă sau negativă (2 și 3)
+**Concluzie:** cei doi itemi semnalați din Subiectul I cu discriminare slabă sau negativă (2 și 3)
 sunt adevărat/fals; la acest tip, ghicitul face ca itemul să deosebească greu candidații buni de cei
 slabi.

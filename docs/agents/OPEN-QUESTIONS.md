@@ -94,7 +94,7 @@
 - Q-033 · In which format is the API documented? · _answered_
 - Q-034 · Which pages, if any, may search engines index? · _answered_
 - Q-039 · Does the 30 Nov pilot include Subject 2? · _answered_
-- Q-073 · Does the delivered app move from Render to AWS?
+- Q-073 · Does the delivered app move from Render to AWS? · _answered_
 
 ### [Question bank](questions/question-bank.md)
 - Q-004 · How should question parameterization and mathematical constraints be modeled? · _answered_

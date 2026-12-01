@@ -45,7 +45,8 @@
 - **Answer:** Yes. The pilot Exam has 6 Subject 1 Items and 3 Subject 2 problems of 20 points (D-062), each with a barem, graded by the Examiner on 1 Dec. (Answered 2026-11-23; 3 problems instead of 2 since 2026-11-26.)
 
 ## Q-073 · Does the delivered app move from Render to AWS?
-- **Status:** open
+- **Status:** answered
 - **Date:** 2026-11-26
 - **Blocks:** P12 (delivery: the live URL on 3 Dec)
 - **Context:** The user's professor requires AWS for the delivered app (live on AWS for the 3 Dec delivery; the 30 Nov pilot may stay on Render). The user chose their own new AWS account and "an AWS server with Cloudflare R2". Drafted, not yet approved: a PROPOSAL superseding D-014 (a new decision, not numbered yet): one EC2 server (Frankfurt) with Docker Compose (the production API image, PostgreSQL 16 with a nightly backup to R2, Caddy serving the SPA and HTTPS), deploys from GitHub Actions, data moved from Render on 1 Dec. Two choices open: HTTPS through CloudFront, a bought domain or a free IP-name domain; the sealing cron on the server (updating D-044) or cron-job.org. Parked by the user on 2026-11-26 to finish the build first.
+- **Answer:** No. AWS is not a requirement: the catalogue accepts any public HTTPS host (catalog-de-proiecte-web.md, "Deploy live": "Render, Railway, Fly.io, … orice"). The delivered app stays on Render (D-014); the drafted AWS proposal is dropped. (User, 2026-12-01.)

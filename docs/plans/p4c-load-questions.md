@@ -61,7 +61,7 @@ One builder, branch `feat/p4c-load-questions` off `main`.
   `read -s DB_URL` (URL with `?sslmode=require`), then
   `docker compose exec -e DB_URL api php artisan app:load-questions <email>`. Never in a file or
   in shell history. Optionally limit the Render database's Access Control to your IP while
-  loading. Works the same after a move to AWS (Q-073).
+  loading.
 - No undo for an insert; questions can be deleted in the app until drawn (Q-056). Load into the
   local database first.
 

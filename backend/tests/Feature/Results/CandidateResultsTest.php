@@ -208,6 +208,20 @@ it('lists every submitted Attempt with its grade and marks the counted one by th
     $this->getJson('/api/candidate/exams')->assertJsonPath('exams.0.grade', $counted === 1 ? 5.4 : 2.4);
 })->with([['highest', 1], ['latest', 2]]);
 
+it('marks the later Attempt as counted when the highest totals are tied (Q-097)', function () {
+    $s = resultsSetup(['score_policy' => 'highest']);
+    resultsGrade($s, resultsTake($s, $s['candidate'], true), 14);
+    resultsGrade($s, resultsTake($s, $s['candidate'], true), 14);
+    resultsPublish($s);
+
+    $attempts = resultsOf($s)->assertOk()->json('attempts');
+
+    expect(array_map(fn ($a) => [$a['attempt_number'], $a['total_score'], $a['counted']], $attempts))->toBe([
+        [1, 54, false],
+        [2, 54, true],
+    ]);
+});
+
 it('gives the cohort note and no class statistics (D-019, Q-085)', function () {
     $s = resultsSetup();
     resultsGrade($s, resultsTake($s, $s['candidate'], true));

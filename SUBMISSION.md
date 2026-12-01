@@ -1,0 +1,41 @@
+# SUBMISSION · P13 · _nume de completat_
+
+- **Live URL:** https://exam-platform-web-ip0s.onrender.com (API: https://exam-platform-api-hwy2.onrender.com)
+- **Repo:** https://github.com/aalexandraioana/exam-platform-web
+- **Conturi de test:** _de completat (un Examinator și un Candidat de test pe live)_
+- **Rulare locală:** `docker compose up -d`, apoi frontend-ul cu `npm install && npm run dev` (vezi README, „Run locally”)
+- **Comenzi de teste:** `docker compose exec api ./vendor/bin/pest` (backend) · `npm run test` (frontend, Vitest) · `npx playwright test` (e2e și capturi de ecran) · `python3 docs/agents/tools/ledger-lint.py`
+- **Client real:** profesoară de matematică de gimnaziu (INTERVIEW.md); validatori: S.F. (profesor) și E.S. (elevă, clasa a VI-a) (BANK.md)
+- **Variabile:**
+  - Disciplina: Matematică, clasa a VI-a, Divizibilitate; banca de 60 de întrebări reale (`backend/database/seeders/data/questions.yaml`, BANK.md)
+  - Punctare: 10 puncte din oficiu; Subiectul I = 6 itemi × 5 p, corectați automat, totul sau nimic; Subiectul II = 3 probleme × 20 p, corectate de Examinator cu punctaj parțial pe barem; fără penalizare la greșit (D-005, D-062, D-031)
+  - Grace la expirare: 30 s (D-004, `backend/config/attempts.php`); toleranță numerică: 0, potrivire exactă (D-006, D-064)
+
+## Self-check Definition of Done
+
+| Item DoD | Status | Dovadă |
+|---|---|---|
+| Banca reală e pe live | OK | `questions.yaml` (60 de întrebări, M6-DV-001…061), încărcate pe live pe 2026-12-01 (60 Ready, 0 Draft) cu `app:load-questions` (`backend/tests/Feature/Console/LoadQuestionsTest.php`); validare 60/60 în BANK.md §1 |
+| Testul pilot cu minim 10 colegi a rulat, rezultatele în BANK.md | _de completat după pilot_ | BANK.md §2 |
+| Refresh-ul și pierderea conexiunii nu pierd răspunsuri (test) | OK | `frontend/e2e/exam-resilience.spec.ts`: „refreshing mid-exam loses nothing…”, „closing the tab and opening the exam again loses nothing”, „losing the connection loses nothing…”; `backend/tests/Feature/Attempts/SaveTest.php`: „loses nothing on a refresh…”, „keeps the highest version: repeated and late saves change nothing” |
+| Întrebările parametrizate dau valori diferite și corecte per încercare (teste cu seed) | OK | `backend/tests/Unit/Math/ValueDrawerTest.php`: „gives the same values, statement and answer for the same seed”, „varies between seeds, stays in range…”; `backend/tests/Feature/Attempts/StartTest.php`: „rebuilds exactly the stored snapshot from the seed, as a contest needs”, „computes the drawn answer from the drawn values…”; D-006 |
+| Analiza itemilor identifică corect minim o întrebare slabă din pilot | _de completat după pilot_ | calcule: `backend/app/Support/Analysis/ItemAnalysis.php`, `backend/tests/Unit/Analysis/ItemAnalysisTest.php` (inclusiv cazurile degenerate: toți corect, toți greșit, o singură încercare); praguri D-047; întrebarea slabă din pilot: BANK.md §3 |
+| Nicio evaluare de formulă nu folosește eval pe input arbitrar | OK | `backend/app/Support/Math/Expression.php` (bibliotecă `nxp/math-executor` cu listă albă, D-013); `backend/tests/Unit/Math/ExpressionTest.php`: „refuses anything that is not plain arithmetic on known names”, „never evaluates a refused formula” |
+
+### Cerințe tehnice din fișă
+
+| Cerință | Status | Dovadă |
+|---|---|---|
+| Încercarea e o mașină de stări, test pe fiecare tranziție invalidă | OK | `backend/tests/Unit/Attempts/TransitionsTest.php`: „allows exactly the four transitions”, „refuses every other transition” |
+| Autosave idempotent, răspunsuri sosite dezordonat (versiune per răspuns) | OK | `backend/app/Support/Attempts/Saver.php`; `SaveTest.php`: „keeps the highest version: repeated and late saves change nothing” |
+| Job programat care predă încercările expirate cu browserul închis | OK | `backend/app/Support/Attempts/Sealer.php`; `backend/tests/Feature/Attempts/SealTest.php`: „seals every expired open Attempt from the command…”, „is scheduled every five minutes”, „seals from the cron endpoint with the right secret only”; D-044 |
+| Răspuns după expirare + grace respins | OK | `SaveTest.php`: „accepts answers through the Grace Period and refuses them after it (D-004)”; `SubmitTest.php`: „seals a late submit at the deadline, keeping the answers saved in time” |
+| Recalculare dacă profesorul corectează o întrebare după examen | OK | `backend/app/Support/Grading/KeyCorrection.php`; `backend/tests/Feature/Grading/KeyCorrectionTest.php`; D-046 |
+
+## Ce nu am terminat și de ce
+
+- _de completat la final (de ex. tipul „ordonare” nu există: profesoara nu îl folosește; la Subiectul I folosește răspuns scurt, completare, alegere multiplă și alegere duală (INTERVIEW.md, întrebarea 7; D-065); penalizarea la greșit și punctajul parțial la alegere multiplă sunt excluse prin D-005)._
+
+## Cum verifici twist-ul în 2 minute
+
+_de completat după pilot, cu contul de test (pornire examen, refresh în mijlocul lui, alte valori la a doua încercare, analiza itemilor din pilot)._

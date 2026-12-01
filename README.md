@@ -144,4 +144,4 @@ To prevent scope creep and maintain alignment with the client's needs, the follo
 - **Automated Plagiarism Detection for Subject 2:** Subject 2 relies exclusively on manual review by the **Examiner**; no NLP or automated proof verification is performed.
 - **Standalone Offline Mode:** Requires an active network connection (with autosave retry buffers for transient connection drops).
 - **Live In-Exam Chat:** No communication channels between candidates and examiners during an active exam attempt.
-- **Ordering Questions (Ordonare):** Excluded from the assessment engine; the scope focuses strictly on the formats used by the client and defined in Section 5.
+- **Ordering Questions (Ordonare):** Excluded: the teacher does not use them (INTERVIEW.md, question 7; D-065).

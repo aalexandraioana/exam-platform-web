@@ -61,6 +61,7 @@
 - D-058 · Examiner-defined competences; one topic per question
 - D-059 · Draft and Ready question status
 - D-064 · Answer matching rules for numbers and text, with powers where a question allows them
+- D-065 · No ordering question type
 
 ### [Ui and language](decisions/ui-and-language.md)
 - D-022 · Bilingual Romanian and English UI

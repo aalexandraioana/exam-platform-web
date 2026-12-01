@@ -76,7 +76,7 @@
 ## C-006 · Attempts API (Candidate): exams, start, read, autosave, submit; sealing cron
 - **Status:** approved
 - **Date:** 2026-11-25
-- **Confirmed:** 2026-11-27
+- **Confirmed:** 2026-12-01
 - **Provider:** `backend/` (routes/api.php, CandidateExamController, AttemptController, CronController, Support/Attempts/Starter, Saver, Sealer)
 - **Consumers:** `frontend/src/api/attempts.ts` (P7a dashboard; P7b–P7d exam room), `frontend/src/api/results.ts` (P8b); cron-job.org (the seal endpoint)
 - **Interface:** [docs/API.md → Attempts (Candidate)](../API.md#attempts-candidate) and [→ Cron](../API.md#cron): `GET /api/candidate/exams` (with `server_time`, `classes`, `topics`, `item_counts`, `open_attempt`, `submitted` since P7a), `POST /api/candidate/exams/{id}/attempts` (409 `attempt_open` with `attempt_id`, `no_attempts_left`, `not_available`), `GET /api/attempts/{id}` (the snapshot as shown, saved answers, `server_time`, `exam.max_attempts` since P7c, `accepts_answers_until` since P7d; never the key or a score), `PUT /api/attempts/{id}/items/{position}/answer` (versioned, idempotent; 409 `time_up`, `attempt_submitted`; 422 `invalid_answer`), `POST /api/attempts/{id}/submit` (idempotent), Subject II photos since P6d (`POST`/`DELETE …/items/{position}/images`, `GET …/images/{imageId}`; `items[].images`, `photos_enabled`), `POST /api/cron/seal-expired` (`X-Cron-Secret`). P6c–P6d extend it. P8b: `GET /api/candidate/exams/{id}/results` (409 `results_not_published`; Attempts with grade and `counted`, Subject I correct answer and explanation, Subject II comment and barem steps earned; no class statistics) and `grade` on each exam once results are published.
@@ -85,11 +85,11 @@
 
 ## C-007 · Grading API (Examiner): queue, grades, published results, photos
 - **Status:** approved
-- **Date:** 2026-11-27 (Q-079 re-check blocks publishing)
-- **Confirmed:** 2026-11-27
+- **Date:** 2026-12-01 (the whole Attempt, read-only, DS-019)
+- **Confirmed:** 2026-12-01
 - **Provider:** `backend/` (routes/api.php, GradingController, Requests/Grading, Support/Grading/Scorer)
-- **Consumers:** `frontend/src/api/grading.ts` (P8a, DS-009)
-- **Interface:** [docs/API.md → Grading (Examiner)](../API.md#grading-examiner): `GET /api/exams/{id}/grading` (queue, counts, publish readiness, mean and median), `GET`/`PUT /api/grading/items/{attemptItemId}` (one answer; barem steps or one score, adjustment, comment; 422 `steps`, `points`, `adjustment: out_of_range`; 409 `results_published`, `attempt_open`), `POST /api/exams/{id}/results` (cohort note; 422 `results_not_ready` with `missing`: `ungraded`, `recheck` (Q-079), `open_attempts`, `window_open`; 409 `results_published`), `GET /api/grading/images/{imageId}`.
+- **Consumers:** `frontend/src/api/grading.ts` (P8a, DS-009; DS-019)
+- **Interface:** [docs/API.md → Grading (Examiner)](../API.md#grading-examiner): `GET /api/exams/{id}/grading` (queue, counts, publish readiness, mean and median), `GET`/`PUT /api/grading/items/{attemptItemId}` (one answer; barem steps or one score, adjustment, comment; 422 `steps`, `points`, `adjustment: out_of_range`; 409 `results_published`, `attempt_open`), `POST /api/exams/{id}/results` (cohort note; 422 `results_not_ready` with `missing`: `ungraded`, `recheck` (Q-079), `open_attempts`, `window_open`; 409 `results_published`), `GET /api/grading/images/{imageId}`, `GET /api/exams/{id}/attempts/{attemptId}` (the whole handed-in Attempt, read-only, before or after publication: every Item as drawn with the Candidate's answer, the correct answer in the shown order, points, and the Subject II grade if given; 409 `attempt_open`).
 - **Evidence:** docs/plans/p8a-grading-and-publishing.md; docs/API.md
 - **Source:** user (approved plan, 2026-11-26) · confidence high
 

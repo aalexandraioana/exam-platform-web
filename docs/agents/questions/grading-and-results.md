@@ -151,3 +151,9 @@
 - **Blocks:** P8c (review of PR #18)
 - **Context:** Each Attempt grades by the type it drew (its snapshot); a later key correction in another type's shape (e.g. single → multiple choice with `correct: [1, 3]`) would re-grade every Attempt wrongly, and a Subject II → I change skipped the Attempt locks.
 - **Answer:** No. Once an Attempt has drawn the question, its type and Subject are locked like its options and named values (Q-088, Q-089): the save is refused with a clear message, and another type means a new question. (User, 2026-11-27.)
+
+## Q-102 · Can the Examiner change one Candidate's Subject I score by hand?
+- **Status:** open
+- **Date:** 2026-12-01
+- **Blocks:** a per-answer Subject I override (not built; a future possibility)
+- **Context:** Found in the pilot dry run. Subject I is auto-graded, all or nothing (D-005); the only fix is correcting the question's answer key, which re-grades every Attempt that drew it until results are published (D-046). A correct answer in an unexpected form (e.g. a fraction where the key expects a decimal, D-064) can't be accepted for one Candidate. The Examiner can now see the whole Attempt read-only (DS-019, C-007). An override would change D-005, so it needs a PROPOSAL first. The user chose to leave it as a future possibility (2026-12-01).

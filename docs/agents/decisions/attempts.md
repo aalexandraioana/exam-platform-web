@@ -55,7 +55,7 @@
 ## D-045 · Answer options shuffled per Attempt
 - **Status:** approved
 - **Date:** 2026-11-22
-- **Confirmed:** 2026-11-25
+- **Confirmed:** 2026-12-01
 - **Rule:** The options of dual, single and multiple choice questions are shuffled per Attempt, and the order is stored with the Attempt so review and contests show exactly what the Candidate saw. Items keep the blueprint order (D-043).
 - **Why:** Delivers the catalog's random order without changing item numbers in grading or the shared difficulty curve.
 - **Rejected:** Also shuffling Items within each Subject; no shuffling.

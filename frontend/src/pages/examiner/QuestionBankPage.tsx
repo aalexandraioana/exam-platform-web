@@ -256,7 +256,7 @@ export default function QuestionBankPage() {
               {questions === null ? (
                 <Loading label={t('bank.loading')} />
               ) : (
-                <QuestionList questions={questions} selectedId={selectedId} onOpen={(id) => go({ q: id })} />
+                <QuestionList questions={questions} selectedId={selectedId} onOpen={(id) => go({ q: id === selectedId ? null : id })} />
               )}
               {open ? (
                 <QuestionEditor
@@ -267,6 +267,7 @@ export default function QuestionBankPage() {
                   pools={pools}
                   onChanged={changed}
                   onDelete={() => setDialog({ kind: 'delete' })}
+                  onClose={() => go({ q: null })}
                   onNewItem={newItem}
                 />
               ) : (

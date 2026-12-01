@@ -217,6 +217,7 @@
     "emptyText": "Write your first question or copy questions from the shared library. Only questions marked \"Ready\" can appear in exams.",
     "openLibrary": "Open the shared library",
     "pickOne": "Pick a question from the list to edit it.",
+    "close": "Close question",
     "status": {
       "draft": "Draft",
       "ready": "Ready"

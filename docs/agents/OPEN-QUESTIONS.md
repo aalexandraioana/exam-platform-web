@@ -117,6 +117,7 @@
 - Q-057 · What happens when a Ready question is edited so it is no longer complete? · _answered_
 - Q-058 · Can an Examiner take back an entry they published to the library? · _answered_
 - Q-074 · How does questions.yaml get into the live bank? · _answered_
+- Q-100 · How does the Examiner close the open question in the bank editor? · _answered_
 
 ### [Ui and language](questions/ui-and-language.md)
 - Q-015 · Which language is the UI in? · _answered_

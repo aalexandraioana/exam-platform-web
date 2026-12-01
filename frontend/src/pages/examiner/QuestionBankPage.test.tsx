@@ -84,6 +84,23 @@ describe('QuestionBankPage (DS-007)', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('?q=12')
   })
 
+  it('closes the open question by clicking its row again or with the close button (Q-100)', async () => {
+    mockApi(base)
+    renderAt('?q=12')
+    expect(await screen.findByRole('heading', { level: 2, name: 'M6-UG-012' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Închide întrebarea' }))
+    expect(await screen.findByText('Alege o întrebare din listă ca s-o editezi.')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 2, name: 'M6-UG-012' })).not.toBeInTheDocument()
+    expect(screen.getByTestId('where')).toHaveTextContent(/^$/)
+
+    fireEvent.click(screen.getByRole('button', { name: 'M6-UG-012' }))
+    expect(await screen.findByRole('heading', { level: 2, name: 'M6-UG-012' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'M6-UG-012' }))
+    expect(await screen.findByText('Alege o întrebare din listă ca s-o editezi.')).toBeInTheDocument()
+    expect(screen.getByTestId('where')).toHaveTextContent(/^$/)
+  })
+
   it('edits and saves a question, with the topic and statement', async () => {
     const fetchMock = mockApi({ ...base, 'PATCH /questions/12': (init) => json(200, { question: { ...question, statement: JSON.parse(String(init.body)).statement } }) })
     renderAt('?q=12')

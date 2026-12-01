@@ -224,6 +224,7 @@
     "emptyText": "Scrie prima întrebare sau copiază întrebări din biblioteca comună. Doar întrebările marcate „Finalizat” pot apărea în examene.",
     "openLibrary": "Deschide biblioteca comună",
     "pickOne": "Alege o întrebare din listă ca s-o editezi.",
+    "close": "Închide întrebarea",
     "status": {
       "draft": "Ciornă",
       "ready": "Finalizat"

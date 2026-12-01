@@ -114,3 +114,13 @@ for (const theme of ['light', 'dark'] as const) {
     }
   }
 }
+
+// PATTERN-002: a long option (a competence's description) stops before the chevron instead of running under it.
+test('the competence select keeps its text clear of the chevron', async ({ page }) => {
+  await mockBank(page)
+  await page.addInitScript(() => localStorage.setItem('auth_token', '1|e2e'))
+  await page.goto('/examiner/questions?q=12')
+  const select = page.getByLabel('Competență', { exact: true })
+  await expect(select).toBeVisible()
+  await expect(select).toHaveCSS('padding-right', '44px') // space-3 on both sides of a 20 px icon
+})

@@ -1,4 +1,5 @@
 import { API_BASE_URL, ApiError, apiFetch, getToken } from './client'
+import type { AttemptResult, SubjectOneResult, SubjectTwoResult } from './results'
 
 // The grading endpoints of C-007 (docs/API.md, "Grading (Examiner)").
 export type AnswerStatus = 'to_grade' | 'graded' | 'recheck'
@@ -103,3 +104,14 @@ export async function fetchPhoto(imageId: number): Promise<Blob> {
   if (!response.ok) throw new ApiError(response.status)
   return response.blob()
 }
+
+/** DS-019: a whole handed-in Attempt, read-only; items as in the Candidate's results plus what grading needs. */
+export interface AttemptView {
+  exam: { id: number; title: string; results_published_at: string | null }
+  candidate: { name: string; number: number }
+  attempt: Omit<AttemptResult, 'items'> & {
+    items: ((SubjectOneResult & { question_code: string; attempt_item_id: number }) | (SubjectTwoResult & { question_code: string; attempt_item_id: number; status: AnswerStatus }))[]
+  }
+}
+
+export const getAttempt = (examId: number, attemptId: number) => apiFetch<AttemptView>(`/exams/${examId}/attempts/${attemptId}`)

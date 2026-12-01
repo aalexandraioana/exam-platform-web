@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, Check, Info, WifiOff } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { getItem, getQueue, publishResults, type GradingItem, type GradingQueue, type QueueAnswer } from '../../api/grading'
 import Alert from '../../components/Alert'
 import Button from '../../components/Button'
@@ -28,15 +28,17 @@ const firstOpen = (answers: QueueAnswer[]) =>
 export default function GradingPage() {
   const { t, i18n } = useTranslation()
   const examId = Number(useParams().id)
+  // DS-019 sends back the answer and view to reopen on.
+  const returned = (useLocation().state ?? {}) as { mode?: Mode; answerId?: number; hideNames?: boolean }
   const [queue, setQueue] = useState<GradingQueue | null>(null)
   const [failed, setFailed] = useState(false)
   const [reload, setReload] = useState(0)
-  const [mode, setMode] = useState<Mode>('item')
-  const [currentId, setCurrentId] = useState<number | null>(null)
+  const [mode, setMode] = useState<Mode>(returned.mode ?? 'item')
+  const [currentId, setCurrentId] = useState<number | null>(returned.answerId ?? null)
   const [item, setItem] = useState<GradingItem | null>(null)
   const [itemFailed, setItemFailed] = useState(false)
   const [itemReload, setItemReload] = useState(0)
-  const [hideNames, setHideNames] = useState(false)
+  const [hideNames, setHideNames] = useState(returned.hideNames ?? false)
   const [baremNotice, setBaremNotice] = useState<string | null>(null)
 
   const refresh = useCallback(() => getQueue(examId).then(setQueue), [examId])
@@ -249,7 +251,14 @@ export default function GradingPage() {
             {t('grading.previous')}
           </Button>
           <div className="grid flex-1">
-            <span className="font-medium">{nameOf(current)}</span>
+            <span className="flex flex-wrap items-baseline gap-x-3">
+              <span className="font-medium">{nameOf(current)}</span>
+              {mode === 'candidate' && (
+                <Link to={`/examiner/exams/${examId}/attempts/${current.attempt_id}`} state={{ hideNames, answerId: current.attempt_item_id }} className={`${linkClass} text-caption`}>
+                  {t('attemptView.seeAll')}
+                </Link>
+              )}
+            </span>
             <span className="text-caption text-secondary">
               {mode === 'item'
                 ? <>{t('grading.answerOf', { index: index + 1, total: siblings.length, left: siblings.filter((a) => a.status === 'to_grade').length })}{siblings.some((a) => a.status === 'recheck') && t('grading.recheckOf', { count: siblings.filter((a) => a.status === 'recheck').length })}</>

@@ -996,5 +996,30 @@
     "noClasses": "no class",
     "emptyTitle": "No exams yet",
     "emptyText": "Exams created by Examiners show up here, from draft until after they close."
+  },
+  "attemptView": {
+    "back": "Back to grading",
+    "meta": "{{exam}} · Attempt {{number}}",
+    "private": "Submitted on {{date}} at {{time}} · Only you see this page; the Candidate sees the result once you publish it.",
+    "publishedNote": "Submitted on {{date}} at {{time}} · Results are published: the Candidate sees this Attempt.",
+    "scoreSoFar": "Score so far",
+    "score": "Score",
+    "progress": "Subject II: {{graded}} of {{total}} problems graded",
+    "s1Note": "Subject I is graded automatically. If a correct answer was marked wrong, correct the question's answer key in the question bank: every Attempt is recalculated, until results are published.",
+    "yours": "The Candidate's answer",
+    "yoursCorrect": "The Candidate's answer · correct",
+    "yoursWrong": "The Candidate's answer",
+    "written": "The Candidate's solution",
+    "comment": "Your comment.",
+    "photos": "The Candidate's photos ({{count}})",
+    "nothing": "The Candidate wrote nothing and uploaded no photos.",
+    "ungraded": "Not graded",
+    "recheck": "To check again",
+    "gradeIt": "Grade the problem",
+    "open": "The Candidate is still working",
+    "openText": "The Attempt can be seen once the Candidate submits it or the time runs out.",
+    "loading": "Loading the Attempt",
+    "loadFailed": "<strong>We couldn't load the Attempt.</strong> Check your internet connection and try again.",
+    "seeAll": "See the whole Attempt"
   }
 }

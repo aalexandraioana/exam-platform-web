@@ -29,12 +29,15 @@ final class ResultsResource
             ->orderBy('attempt_number')->get();
     }
 
-    /** The Attempt whose grade counts under the score policy: the highest total, or the latest. */
+    /**
+     * The Attempt whose grade counts under the score policy: the latest, or the highest total with a
+     * tie going to the later Attempt (Q-097), as in CountedAttempts.
+     */
     public static function counted(Exam $exam, Collection $attempts): ?Attempt
     {
         return $exam->score_policy === ScorePolicy::Latest
             ? $attempts->sortByDesc('attempt_number')->first()
-            : $attempts->sortByDesc(fn (Attempt $a) => (float) $a->total_score)->first();
+            : $attempts->sortByDesc(fn (Attempt $a) => [(float) $a->total_score, $a->attempt_number])->first();
     }
 
     /** The grade (1–10): the total, Baseline Points included, divided by 10. */

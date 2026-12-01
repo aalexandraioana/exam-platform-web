@@ -47,13 +47,15 @@ interface Props {
   pools: Ref[]
   onChanged: (question: Question) => void
   onDelete: () => void
+  /** Closes the editor; the list stays as it is (Q-100). */
+  onClose: () => void
   /** Opens the inline "new competence / topic / pool" dialog (Q-053); resolves with the new id. */
   onNewItem: (kind: ListKind) => Promise<number | null>
 }
 
 // DS-007 editor: every field an Item can match on (D-057, D-059), the answer, named values, the
 // barem, Draft ↔ Ready (Q-057), publishing (D-040) and deleting (Q-056).
-export default function QuestionEditor({ question, competences, topics, pools, onChanged, onDelete, onNewItem }: Props) {
+export default function QuestionEditor({ question, competences, topics, pools, onChanged, onDelete, onClose, onNewItem }: Props) {
   const { t, i18n } = useTranslation()
   const [form, setForm] = useState<QuestionForm>(() => formFrom(question))
   const [problems, setProblems] = useState<Problem[]>(question.problems)
@@ -141,9 +143,14 @@ export default function QuestionEditor({ question, competences, topics, pools, o
         <h2 id="editor-heading" className="text-h2 font-mono">
           {question.code}
         </h2>
-        <span className={`rounded-full px-2 text-caption font-semibold ${ready ? 'bg-success-bg text-success' : 'bg-surface-subtle text-secondary'}`}>
-          {t(`bank.status.${question.status}`)}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className={`rounded-full px-2 text-caption font-semibold ${ready ? 'bg-success-bg text-success' : 'bg-surface-subtle text-secondary'}`}>
+            {t(`bank.status.${question.status}`)}
+          </span>
+          <Button iconOnly aria-label={t('bank.close')} onClick={onClose}>
+            <X className="size-icon-md" aria-hidden="true" />
+          </Button>
+        </div>
       </div>
 
       {notice?.kind === 'saved' && (

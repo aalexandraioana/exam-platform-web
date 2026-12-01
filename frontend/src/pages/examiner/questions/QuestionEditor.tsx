@@ -136,7 +136,7 @@ export default function QuestionEditor({ question, competences, topics, pools, o
   const availablePools = pools.filter((p) => !form.pool_ids.includes(p.id))
 
   return (
-    <section aria-labelledby="editor-heading" className="grid content-start gap-4 rounded-lg border border-subtle bg-surface p-6 shadow-subtle desktop:sticky desktop:top-16">
+    <section aria-labelledby="editor-heading" className="grid content-start gap-4 rounded-lg border border-subtle bg-surface p-6 shadow-subtle desktop:sticky desktop:top-16 desktop:max-h-[calc(100dvh_-_var(--space-16)_-_var(--space-4))] desktop:overflow-y-auto">
       <div className="flex items-center justify-between gap-3">
         <h2 id="editor-heading" className="text-h2 font-mono">
           {question.code}

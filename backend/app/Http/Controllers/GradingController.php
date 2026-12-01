@@ -318,7 +318,8 @@ class GradingController extends Controller
         return $exam->attempts()->whereIn('status', [AttemptStatus::Submitted, AttemptStatus::Graded]);
     }
 
-    private static function status(?Answer $answer): string
+    /** to_grade, recheck or graded: the grading list's status of a Subject II answer (also DS-019). */
+    public static function status(?Answer $answer): string
     {
         return match (true) {
             $answer?->graded_at === null => 'to_grade',

@@ -251,6 +251,8 @@ it('shows the Examiner a whole submitted Attempt before the results are publishe
     ]);
     expect($items[4]['correct'])->toBe(resultsShown($id, 4, [2, 3]));
     expect($items[5])->toMatchArray(['section' => 'subject_2', 'awarded_points' => 10, 'comment' => 'La b) lipsește concluzia.', 'answer' => 'a) ∢B = 70°']);
+    expect([$items[5]['status'], $items[6]['status']])->toBe(['graded', 'graded']);
+    expect($items[1])->not->toHaveKey('status');
     expect((float) $response->json('attempt.subject_1_score'))->toBe((float) $s['exam']->attempts()->find($id)->subject_1_score);
 });
 
@@ -263,8 +265,8 @@ it('shows the same items to the Examiner after publication, and leaves the Candi
     $examiner = collect(attemptView($s, $id)->assertOk()->json('attempt.items'));
     $candidate = collect(resultsOf($s)->assertOk()->json('attempts.0.items'));
 
-    expect($examiner->map(fn ($item) => collect($item)->except(['question_code', 'attempt_item_id'])->all())->all())->toBe($candidate->all());
-    expect($candidate->first())->not->toHaveKeys(['question_code', 'attempt_item_id']);
+    expect($examiner->map(fn ($item) => collect($item)->except(['question_code', 'attempt_item_id', 'status'])->all())->all())->toBe($candidate->all());
+    expect($candidate->all())->each->not->toHaveKeys(['question_code', 'attempt_item_id', 'status']);
 });
 
 it('shows an Attempt only to its exam\'s Examiner, and only an Attempt of that exam', function () {
@@ -275,6 +277,15 @@ it('shows an Attempt only to its exam\'s Examiner, and only an Attempt of that e
     attemptView($s, $id, $s['candidate'])->assertForbidden();
     $other = resultsSetup();
     attemptView($s, resultsTake($other, $other['candidate'], true))->assertNotFound();
+});
+
+it('tells the Examiner which Subject II problems are not graded yet', function () {
+    $s = resultsSetup();
+    $id = resultsTake($s, $s['candidate'], true);
+
+    $items = collect(attemptView($s, $id)->assertOk()->json('attempt.items'))->keyBy('position');
+
+    expect([$items[5]['status'], $items[6]['status']])->toBe(['to_grade', 'to_grade']);
 });
 
 it('refuses an Attempt that is still running with attempt_open', function () {

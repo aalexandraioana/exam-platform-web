@@ -395,7 +395,8 @@ fixed by correcting the answer key (D-046).
 ```
 
 Items have the shape of the Candidate's results (C-006), plus `question_code` and `attempt_item_id`
-(the id `/api/grading/items/{id}` takes). `candidate.number` is the number the grading list shows
+(the id `/api/grading/items/{id}` takes); Subject II items also carry the grading `status`
+(`to_grade`, `recheck`, `graded`), since an ungraded problem otherwise reads as 0 points. `candidate.number` is the number the grading list shows
 when names are hidden. 404 for another Examiner's exam or an Attempt of another exam;
 409 `attempt_open` while the Attempt is running.
 

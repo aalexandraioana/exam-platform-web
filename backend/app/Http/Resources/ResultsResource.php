@@ -6,6 +6,7 @@ use App\Enums\AttemptStatus;
 use App\Enums\QuestionType;
 use App\Enums\ScorePolicy;
 use App\Http\Controllers\AttemptImageController;
+use App\Http\Controllers\GradingController;
 use App\Models\Attempt;
 use App\Models\AttemptItem;
 use App\Models\Exam;
@@ -79,9 +80,20 @@ final class ResultsResource
             'grade' => self::grade($attempt),
             'counted' => $counted,
             'items' => $attempt->items->sortBy('position')->values()->map(fn (AttemptItem $item) => $forExaminer
-                ? [...self::item($item), 'question_code' => $item->question?->code, 'attempt_item_id' => $item->id]
+                ? self::examinerItem($item)
                 : self::item($item))->all(),
         ];
+    }
+
+    /** The Candidate's item plus what the Examiner needs to find and grade it (DS-019). */
+    private static function examinerItem(AttemptItem $item): array
+    {
+        $extra = ['question_code' => $item->question?->code, 'attempt_item_id' => $item->id];
+        if ($item->question_snapshot['section'] === 'subject_2') {
+            $extra['status'] = GradingController::status($item->answer);
+        }
+
+        return [...self::item($item), ...$extra];
     }
 
     private static function item(AttemptItem $item): array

@@ -89,10 +89,10 @@ analiza itemilor.
 |---|---|
 | Data | 2026-12-01 |
 | URL | https://exam-platform-web-ip0s.onrender.com |
-| Examen (titlu) | _de completat_ |
+| Examen (titlu) | Evaluare Pilot: Divizibilitate (Clasa a 6-a) |
 | Număr de candidați | 10 |
-| Durată | _de completat_ |
-| Încercări finalizate / predate automat | _de completat_ |
+| Durată | 45 de minute, o încercare per candidat |
+| Încercări finalizate / predate automat | 10 / 0 (toți candidații au predat singuri, înainte de expirarea timpului) |
 | Media / mediana (nota 1–10) | 7,26 / 7,10 |
 | Nota minimă / maximă | 5 / 10 |
 | Probleme apărute în timpul pilotului | Niciuna. Întrebările parametrizate au funcționat, iar candidații nu au avut probleme cu ecranul de examen și cu predarea lucrării. Lucrările au fost corectate și rezultatele publicate în aceeași zi. |

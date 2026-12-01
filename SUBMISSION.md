@@ -1,4 +1,4 @@
-# SUBMISSION · P13 · _nume de completat_
+# SUBMISSION · P13 · Alexandra-Ioana Oaida
 
 - **Live URL:** https://exam-platform-web-ip0s.onrender.com (API: https://exam-platform-api-hwy2.onrender.com)
 - **Repo:** https://github.com/aalexandraioana/exam-platform-web

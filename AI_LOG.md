@@ -308,7 +308,7 @@ Ce am făcut cu ea: Am cerut să rămână numerele cum le-am scris, nu întreb�
 Unealta: Claude Code (prompt liber).
 Ce am cerut (pe scurt): Pașii pentru încărcarea băncii pe baza de date live, lămuriri despre URL-ul bazei de date din Render, apoi ce pot face în timp ce se încarcă: am ales să începem documentele de predare.
 Ce am primit: Comanda, cu URL-ul citit cu `read -s` în terminalul meu, nu lipit în chat și nescris în vreun fișier; explicația că e normal să nu se vadă ce lipesc. În paralel, ciorna SUBMISSION.md, cu self-check-ul DoD și testele care dovedesc fiecare punct, și README-ul actualizat (link-uri live, diagrama arhitecturii, ce e făcut și ce nu). Pentru tipul „ordonare”, cerut de catalog, o propunere de decizie.
-Ce am făcut cu ea: Am încărcat banca: 60 Ready, 0 Draft. Am explicat că am lăsat „ordonare” deoparte pentru că profesoara nu îl folosește și am aprobat D-065. Am pornit cron-ul pentru predarea automată.
+Ce am făcut cu ea: Am încărcat banca: 60 Ready, 0 Draft. Am explicat că am lăsat „ordonare” deoparte pentru că profesorul nu îl folosește și am aprobat D-065. Am pornit cron-ul pentru predarea automată.
 
 ## 2026-12-01 · Reparații după dry run
 Unealta: Claude Code (/build, Playwright în Docker).
@@ -345,3 +345,15 @@ Unealta: Claude Code (prompt liber).
 Ce am cerut (pe scurt): Cum îmi schimb parola de administrator, dacă sunt necesare conturi de test și cum primește examinatorul de test o bancă de întrebări.
 Ce am primit: Aplicația nu permite schimbarea propriei parole după prima autentificare, deci pentru parola de administrator e nevoie de un al doilea administrator. Conturile de test sunt necesare, dar separate de cele reale: contul examinatorului din pilot ar arăta numele celor 10 candidați. Parolele nu se scriu în fișiere din repo. Pentru bancă, o copie a `questions.yaml` cu codurile prefixate cu `T-`, salvată într-un folder ignorat de git și încercată întâi local.
 Ce am făcut cu ea: Am creat examinatorul de test și am încărcat copia pe live. Prima încercare a mers pe baza de date locală, pentru că uitasem `export`; asistentul a explicat de ce și că nu s-a schimbat nimic pe live.
+
+## 2026-12-02 · Parolele conturilor de test
+Unealta: Claude Code (prompt liber).
+Ce am cerut (pe scurt): Ce scriu în SUBMISSION.md în locul parolelor conturilor de test, care rămăseseră „de completat”.
+Ce am primit: Confirmarea că o parolă scrisă în repo rămâne în istoricul git chiar dacă e ștearsă apoi, iar evaluatorul semnalează „secrete în istoric”. Și compromisul: fără parole, evaluatorul poate verifica partea de Candidat (se înregistrează singur și intră în clasa de test cu codul ei), dar partea de Examinator (previzualizarea, lucrarea întreagă, analiza itemilor) o verifică doar prin testele citate și prin video.
+Ce am făcut cu ea: Am decis să nu pun parolele în repo, pentru că sunt un risc de securitate. În SUBMISSION.md scrie acum că parola nu e publicată în repo și se dă la cerere.
+
+## 2026-12-02 · Revizuirea finală a documentelor de predare
+Unealta: Claude Code (prompt liber).
+Ce am cerut (pe scurt): O revizuire a SUBMISSION.md, apoi o verificare atentă a tuturor documentelor de predare (README, API.md, BANK.md, AI_LOG, INTERVIEW, CONTEXT), ca să nu rămână detalii depășite sau care nu se potrivesc cu codul.
+Ce am primit: Verificarea fiecărui fișier, test, decizie și etichetă din interfață citate față de cod. Erorile găsite: în SUBMISSION, un buton numit greșit („Corectare” în loc de „Corectează”), analiza itemilor căutată pe ecranul greșit, codurile băncii (001–061) care păreau 61 de întrebări; în BANK.md, „trei itemi” în loc de doi; clientul descris ca profesoară, deși e profesor; în README, o decizie greșită (D-030 în loc de D-040), clasele „5–8+” în loc de 5–8, „4 variante” la alegere unică (codul cere minim 2), „ponderi” pentru Subiectul I și II care nu există (structura e fixă, D-062) și capturi de ecran descrise drept „visual regression”; în API.md, endpoint-ul `/api/health` nedocumentat. Și observația că BANK.md nu arăta ce a corectat profesorul validator.
+Ce am făcut cu ea: Am rescris pașii de verificare a twist-ului (itemul 6 de la Subiectul I are două variante, ambele parametrizate) și am corectat toate erorile de mai sus. Validatorii rămân cum sunt: important e că două persoane au validat întrebările, iar profesorul a găsit probleme de formulare și de barem pe care altcineva le-ar fi ratat. Versiunile dinainte ale întrebărilor nu se păstraseră în git, așa că am completat, din notițele mele, ce a corectat profesorul la fiecare dintre cele 8 întrebări marcate.

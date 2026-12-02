@@ -59,22 +59,22 @@ pool-ul real cerut de catalog.
 | M6-DV-043 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
 | M6-DV-044 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
 | M6-DV-045 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
-| M6-DV-046 | C4 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
+| M6-DV-046 | C4 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a modificat o parte din barem | validată |
 | M6-DV-047 | C4 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
 | M6-DV-048 | C4 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
 | M6-DV-049 | C4 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
 | M6-DV-050 | C4 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
-| M6-DV-051 | C1 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
+| M6-DV-051 | C1 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a modificat o parte din barem | validată |
 | M6-DV-052 | C3 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
-| M6-DV-053 | C3 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
-| M6-DV-054 | C3 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
+| M6-DV-053 | C3 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a modificat baremul și a reformulat ușor enunțul | validată |
+| M6-DV-054 | C3 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a reformulat enunțul | validată |
 | M6-DV-055 | C3 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
 | M6-DV-056 | C5 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
-| M6-DV-057 | C5 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
-| M6-DV-058 | C5 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
-| M6-DV-059 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
+| M6-DV-057 | C5 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a reformulat enunțul | validată |
+| M6-DV-058 | C5 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a modificat baremul și a reformulat enunțul | validată |
+| M6-DV-059 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a reformulat enunțul | validată |
 | M6-DV-060 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | fără modificări | validată |
-| M6-DV-061 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | reformulată de profesor | validată |
+| M6-DV-061 | C2 | S.F. (profesor) | E.S. (elevă, clasa a VI-a) | 2026-11-29 | profesorul a modificat baremul | validată |
 
 Stări: `în validare` · `validată` · `respinsă` (cu motivul în coloana „Ce au corectat”).
 

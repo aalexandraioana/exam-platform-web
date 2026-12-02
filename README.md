@@ -10,7 +10,7 @@ Web platform for administering online mathematics examinations across grade leve
 ## 1. Project Overview & Client Context
 
 - **Catalog Project:** P013 (Category C: University / Education)
-- **Target Audience:** Mathematics education across grade levels (grades 5–8+, with 6th Grade Mathematics as the reference pool and pilot dataset)
+- **Target Audience:** Mathematics education across grade levels (grades 5–8, with 6th Grade Mathematics as the reference pool and pilot dataset)
 - **Client / Domain Expert:** Middle-school Mathematics Teacher (see [INTERVIEW.md](INTERVIEW.md))
 - **Domain Terminology:** Strictly adheres to [CONTEXT.md](CONTEXT.md) (**Exam**, **Candidate**, **Examiner**, **Attempt**, **Submission**).
 
@@ -52,7 +52,7 @@ In accordance with [catalog-de-proiecte-web.md](catalog-de-proiecte-web.md#L48-L
 - **Containerization & Local Dev:** Docker Compose (`docker compose up`) runs PostgreSQL and the Laravel API.
 - **API Contracts:** Fully documented REST endpoints with request/response payloads registered in [docs/agents/CONTRACTS.md](docs/agents/CONTRACTS.md).
 - **Styling:** Tailwind CSS adhering to the visual tokens and accessibility criteria in [docs/design/DESIGN.md](docs/design/DESIGN.md).
-- **Automated Testing Suite:** Pest PHP for backend tests, Vitest for frontend unit/integration tests, and Playwright for E2E user flows and automated visual regression screenshots.
+- **Automated Testing Suite:** Pest PHP for backend tests, Vitest for frontend unit/integration tests, and Playwright for E2E user flows and screenshots of every screen, light and dark.
 - **Repository Layout:** Two-folder monorepo structure (`backend/` for Laravel 13, `frontend/` for React + Vite SPA, root `docker-compose.yml`).
 
 
@@ -104,7 +104,7 @@ The platform enforces three distinct authorization tiers:
 2. **Examiner (Teacher):**
    - Accounts are created by an Administrator; there is no Examiner self-registration (D-054).
    - Creates classes, shares their join codes, and accepts or declines joining **Candidates** (D-028).
-   - Manages their private Question Bank (questions tagged with one of their own competences and one of their own topics, a grade level, difficulty, Variants and value bounds (D-058)), and can publish questions to a shared library or copy others' into their own pool (D-027, D-030).
+   - Manages their private Question Bank (questions tagged with one of their own competences and one of their own topics, a grade level, difficulty, Variants and value bounds (D-058)), and can publish questions to a shared library or copy others' into their own pool (D-027, D-040).
    - Configures **Exam** templates (question draw rules, timing, deadlines) and publishes them to classes.
    - Manages the **Manual Grading Queue** to review and score **Subject 2** submissions with partial credit.
    - Accesses the **Item Analysis & Analytics Dashboard** (facility index, discrimination, distractor analysis, class average/median).
@@ -118,7 +118,7 @@ The platform enforces three distinct authorization tiers:
 
 ### Supported Question Formats
 - **Alegere duală (Dual Choice / True-False):** Binary choice (Subject 1).
-- **Alegere simplă (Single Choice):** 4 radio options, 1 correct (Subject 1).
+- **Alegere simplă (Single Choice):** at least 2 radio options, 1 correct (Subject 1).
 - **Alegere multiplă (Multiple Choice):** Checkboxes; all-or-nothing (Subject 1).
 - **Răspuns scurt & Completare (Short Answer / Fill-in-the-blank):** Text or numeric input with exact matching (Subject 1).
 - **Pools, Variants and parameterization (any question, D-057):** Questions are fixed by default. Each blueprint Item draws from one of the Examiner's **pools**: each **Attempt** gets one random Ready question from that pool with the Item's competence and difficulty (a **Variant**), never the same question twice in one Attempt. A question may also draw values per **Attempt** from simple min/max bounds (e.g. `a > b`), previewed by the **Examiner** before publishing. The picked question, the drawn values and the expected answer are stored on the **Attempt** for auditability, and formulas are evaluated server-side with a sandboxed PHP mathematical expression library (never `eval()`).
@@ -140,7 +140,7 @@ The platform enforces three distinct authorization tiers:
 ### Examiner Screens
 1. **Dashboard:** Summary metrics (active exams, attempts in progress, submissions awaiting grading).
 2. **Question Bank Manager:** Filterable table of the Examiner's bank (pools, topic labels, competences, grade level, difficulty, Draft / Ready), preview, and the question editor.
-3. **Exam Builder / Editor:** Template manager defining duration, availability windows, the blueprint (ordered Items, each with a competence, difficulty, points and the pool it draws from, D-057), target classes, and Subject 1 / Subject 2 weightings.
+3. **Exam Builder / Editor:** Template manager defining duration, availability windows, the blueprint (ordered Items, each with a competence, difficulty, points and the pool it draws from, D-057) and target classes; the Subject I / Subject II structure is fixed (D-062).
 4. **Manual Grading Queue:** List of ungraded **Subject 2** attempts with rubric scoring, partial credit inputs, and feedback boxes.
 5. **Item Analysis & Analytics Dashboard:** Visual psychometric cards (difficulty %, point-biserial discrimination index, distractor frequency) and cohort stats (average, median).
 
@@ -173,4 +173,5 @@ To prevent scope creep and maintain alignment with the client's needs, the follo
 - Absolute or relative numeric tolerance: numeric answers match exactly (tolerance 0, D-006); either decimal separator is accepted and, where a question allows it, powers (D-064).
 - Taking a question back out of the shared library: publishing is one-way for now; wanted, left for after delivery (Q-101).
 - Changing one Candidate's Subject I score by hand: Subject I stays auto-graded; a wrong key is corrected in the question bank and re-grades every Attempt (D-046). The Examiner can see each Candidate's whole Attempt read-only (DS-019); an override is a future possibility (Q-102).
+
 **Pilot:** ran on live on 2026-12-01 with 10 Candidates: mean grade 7.26, median 7.10, grades from 5 to 10; graded and published the same day, with no problems in the exam room or on hand-in (BANK.md §2). The item analysis flagged M6-DV-037 as the weak question (negative discrimination, answers at guessing level) and found that true/false items discriminate poorly (BANK.md §3).

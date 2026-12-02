@@ -3,14 +3,14 @@
 - **Live URL:** https://exam-platform-web-ip0s.onrender.com (API: https://exam-platform-api-hwy2.onrender.com)
 - **Repo:** https://github.com/aalexandraioana/exam-platform-web
 - **Conturi de test** (separate de cele din pilot, cu o bancă proprie, copie a celei reale, coduri `T-M6-DV-…`):
-  - Examinator: `demo.examiner@example.com` · parola: _de completat_
-  - Candidat pentru verificare (toate cele 3 încercări libere): `demo.candidate@example.com` · parola: _de completat_
-  - Al doilea Candidat, cu o încercare deja predată și corectată: `demo.candidate2@example.com` · parola: _de completat_
+  - Examinator: `demo.examiner@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere
+  - Candidat pentru verificare (toate cele 3 încercări libere): `demo.candidate@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere
+  - Al doilea Candidat, cu o încercare deja predată și corectată: `demo.candidate2@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere
   - Un Candidat nou se poate înregistra pe site și intra în „Clasa de test” cu codul `APV-K2B`.
   - Examenul de test: „Evaluare Demo”, 5 minute, 3 încercări, deschis până pe 10.12.2026, 18:35.
 - **Rulare locală:** `docker compose up -d`, apoi frontend-ul cu `npm install && npm run dev` (vezi README, „Run locally”)
 - **Comenzi de teste:** `docker compose exec api ./vendor/bin/pest` (backend) · `npm run test` (frontend, Vitest) · `npx playwright test` (e2e și capturi de ecran) · `python3 docs/agents/tools/ledger-lint.py`
-- **Client real:** profesoară de matematică de gimnaziu (INTERVIEW.md); validatori: S.F. (profesor) și E.S. (elevă, clasa a VI-a) (BANK.md)
+- **Client real:** profesor de matematică de gimnaziu (INTERVIEW.md); validatori: S.F. (profesor) și E.S. (elevă, clasa a VI-a) (BANK.md)
 - **Variabile:**
   - Disciplina: Matematică, clasa a VI-a, Divizibilitate; banca de 60 de întrebări reale (`backend/database/seeders/data/questions.yaml`, BANK.md)
   - Punctare: 10 puncte din oficiu; Subiectul I = 6 itemi × 5 p, corectați automat, totul sau nimic; Subiectul II = 3 probleme × 20 p, corectate de Examinator cu punctaj parțial pe barem; fără penalizare la greșit (D-005, D-062, D-031)
@@ -39,8 +39,8 @@
 
 ## Ce nu am terminat și de ce
 
-- Tipul de întrebare „ordonare” nu există: profesoara nu îl folosește; la Subiectul I folosește răspuns scurt, completare, alegere multiplă și alegere duală (INTERVIEW.md, întrebarea 7; D-065).
-- Punctarea nu se configurează per examen: e fixată după regulile profesoarei (10 puncte din oficiu, Subiectul I totul sau nimic, Subiectul II pe barem). Penalizarea la greșit și punctajul parțial la alegere multiplă sunt excluse (D-005), așa că nu există setări pentru ele sau pentru rotunjire.
+- Tipul de întrebare „ordonare” nu există: profesorul nu îl folosește; la Subiectul I folosește răspuns scurt, completare, alegere multiplă și alegere duală (INTERVIEW.md, întrebarea 7; D-065).
+- Punctarea nu se configurează per examen: e fixată după regulile profesorului (10 puncte din oficiu, Subiectul I totul sau nimic, Subiectul II pe barem). Penalizarea la greșit și punctajul parțial la alegere multiplă sunt excluse (D-005), așa că nu există setări pentru ele sau pentru rotunjire.
 - Toleranța numerică absolută sau relativă nu e implementată: răspunsurile numerice se potrivesc exact (toleranță 0, D-006), cum cere precizia problemelor de clasa a VI-a; în schimb, se acceptă virgula sau punctul zecimal și, unde întrebarea permite, puterile (D-064).
 - Retragerea unei întrebări din biblioteca comună: publicarea e deocamdată definitivă; e dorită și rămâne pentru după predare (Q-101).
 - Modificarea manuală a punctajului de la Subiectul I pentru un singur candidat: Subiectul I rămâne corectat automat; o cheie greșită se corectează în bancă și recalculează toate încercările (D-046). Examinatorul vede toată lucrarea unui candidat, fără s-o poată modifica (DS-019); modificarea manuală rămâne o posibilitate viitoare (Q-102).

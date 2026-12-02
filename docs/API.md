@@ -574,6 +574,12 @@ R2) and its keys are configured. Same deadline + grace as answers (409 `time_up`
 - `GET /api/attempts/{id}/images/{imageId}` → the file, for the Attempt's own Candidate (an `<img>`
   can't send the token, so the SPA fetches it and shows it). Another Candidate: `404`.
 
+## Health
+
+### GET /api/health
+No auth. `200 OK`: `{ "status": "healthy", "service": "exam-platform-api" }`. Render's own health check uses
+Laravel's `/up` instead (`render.yaml`).
+
 ## Cron
 
 ### POST /api/cron/seal-expired

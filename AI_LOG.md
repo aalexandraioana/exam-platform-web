@@ -308,7 +308,7 @@ Ce am făcut cu ea: Am cerut să rămână numerele cum le-am scris, nu întreb�
 Unealta: Claude Code (prompt liber).
 Ce am cerut (pe scurt): Pașii pentru încărcarea băncii pe baza de date live, lămuriri despre URL-ul bazei de date din Render, apoi ce pot face în timp ce se încarcă: am ales să începem documentele de predare.
 Ce am primit: Comanda, cu URL-ul citit cu `read -s` în terminalul meu, nu lipit în chat și nescris în vreun fișier; explicația că e normal să nu se vadă ce lipesc. În paralel, ciorna SUBMISSION.md, cu self-check-ul DoD și testele care dovedesc fiecare punct, și README-ul actualizat (link-uri live, diagrama arhitecturii, ce e făcut și ce nu). Pentru tipul „ordonare”, cerut de catalog, o propunere de decizie.
-Ce am făcut cu ea: Am încărcat banca: 60 Ready, 0 Draft. Am explicat că am lăsat „ordonare” deoparte pentru că profesoara nu îl folosește și am aprobat D-065. Am pornit cron-ul pentru predarea automată.
+Ce am făcut cu ea: Am încărcat banca: 60 Ready, 0 Draft. Am explicat că am lăsat „ordonare” deoparte pentru că profesorul nu îl folosește și am aprobat D-065. Am pornit cron-ul pentru predarea automată.
 
 ## 2026-12-01 · Reparații după dry run
 Unealta: Claude Code (/build, Playwright în Docker).

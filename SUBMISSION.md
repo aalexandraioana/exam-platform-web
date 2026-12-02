@@ -3,9 +3,9 @@
 - **Live URL:** https://exam-platform-web-ip0s.onrender.com (API: https://exam-platform-api-hwy2.onrender.com)
 - **Repo:** https://github.com/aalexandraioana/exam-platform-web
 - **Conturi de test** (separate de cele din pilot, cu o bancă proprie, copie a celei reale, coduri `T-M6-DV-…`):
-  - Examinator: `demo.examiner@example.com` · parola: _de completat_
-  - Candidat pentru verificare (toate cele 3 încercări libere): `demo.candidate@example.com` · parola: _de completat_
-  - Al doilea Candidat, cu o încercare deja predată și corectată: `demo.candidate2@example.com` · parola: _de completat_
+  - Examinator: `demo.examiner@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere
+  - Candidat pentru verificare (toate cele 3 încercări libere): `demo.candidate@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere
+  - Al doilea Candidat, cu o încercare deja predată și corectată: `demo.candidate2@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere
   - Un Candidat nou se poate înregistra pe site și intra în „Clasa de test” cu codul `APV-K2B`.
   - Examenul de test: „Evaluare Demo”, 5 minute, 3 încercări, deschis până pe 10.12.2026, 18:35.
 - **Rulare locală:** `docker compose up -d`, apoi frontend-ul cu `npm install && npm run dev` (vezi README, „Run locally”)

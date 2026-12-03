@@ -2,6 +2,7 @@
 
 - **Live URL:** https://exam-platform-web-ip0s.onrender.com (API: https://exam-platform-api-hwy2.onrender.com)
 - **Repo:** https://github.com/aalexandraioana/exam-platform-web
+- **Video:** [Video_Project.mp4 (Google Drive)](https://drive.google.com/file/d/1JlDh2LxAp55pV5JWBbym_tFY_JD71pXx/view?usp=drive_link)
 - **Conturi de test** (separate de cele din pilot, cu o bancă proprie, copie a celei reale, coduri `T-M6-DV-…`):
   - Examinator: `demo.examiner@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere
   - Candidat pentru verificare (toate cele 3 încercări libere): `demo.candidate@example.com` · parola: nu e publicată în repo (risc de securitate); se dă la cerere

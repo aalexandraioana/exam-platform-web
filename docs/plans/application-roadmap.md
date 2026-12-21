@@ -61,11 +61,9 @@ existing tokens and mocks; the three-reviewer pass runs only on P6.
 - Site: https://exam-platform-web-ip0s.onrender.com
 - API: https://exam-platform-api-hwy2.onrender.com (`/up`, `/api/health`)
 - Deploys from `main` through the Blueprint "Digital Evaluation Platform" (`render.yaml`).
-- **Database expiry:** the free `exam-platform-db` was created 2026-11-22. It expires around
-  **2026-12-22** and is deleted around **2027-01-05** with its data. Decision deferred by the
-  user (options: finish before then, upgrade for a month or two, recreate before expiry, or a
-  free external Postgres, which would need a PROPOSAL against D-014). Back up the pilot
-  results right after the pilot whatever is decided.
+- **Database plan:** `exam-platform-db` was created on the free plan on 2026-11-22 (30-day expiry).
+  The user upgraded it to the paid `0.1c-256mb` plan ($6/month) on 2026-12-21, so it no longer
+  expires.
 - Free web services sleep after 15 minutes idle; the first request then takes up to a minute.
 - **Cron (D-044, Q-067):** a cron-job.org job POSTs `/api/cron/seal-expired` every 5 minutes with
   `X-Cron-Secret` (`CRON_SECRET` in Render's settings only); set up and tested 2026-11-25. It also

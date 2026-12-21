@@ -3,7 +3,7 @@
 # dashboard (sync: false) and never committed.
 databases:
   - name: exam-platform-db
-    plan: free
+    plan: 0.1c-256mb # paid since 2026-12-21: no 30-day expiry
     postgresMajorVersion: "16"
     databaseName: exam_platform
     user: exam_user
